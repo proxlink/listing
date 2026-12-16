@@ -1032,7 +1032,7 @@ async function loadAdminAnalytics(){
   const propIds=[...new Set(rows.filter(e=>e.event_type==="property_view"&&e.property_id).map(e=>e.property_id))];
   let top=[];
   if(propIds.length){
-    const {data:props,error:propsError}=await sb.from("properties").select("id,title,location,status").in("id",propIds);
+    const {data:props,error:propsError}=await sb.from("properties").select("id,title,estate_name,location,status").in("id",propIds);
     if(!propsError){
       const map=new Map((props||[]).filter(p=>p.status!=="Sold").map(p=>[p.id,p]));
       const counts=new Map();
