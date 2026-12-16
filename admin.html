@@ -888,7 +888,7 @@ function renderListings(){
       <div class="listing">
         ${img ? `<img src="${esc(img)}" alt="">` : `<div style="width:110px;height:80px;border-radius:10px;background:#eee;display:grid;place-items:center">🏠</div>`}
         <div>
-          <h3>${esc(x.title)}</h3>
+          <h3>${esc(x.estate_name || x.title)}</h3>
           <span class="badge">${esc(x.listing_type)}</span>
           <span class="badge status-${String(x.status || "").toLowerCase()}">${esc(x.status)}</span>
           <div class="muted">📍 ${esc(x.location || "-")}</div>
