@@ -229,11 +229,12 @@ const typeClass={
  ${x.listing_type==="Sewa" ? money(x.price)+"/bulan" : money(x.price)}
 </div>
 
-${x.listing_type!=="Sewa" && x.monthly_payment!=null && x.monthly_payment!=="" ? `
- <div class="premium-monthly">
-  ▣ <span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span>
- </div>
-` : ""}
+${x.listing_type==="Sewa"
+ ? `<div class="premium-monthly" style="visibility:hidden">Ruang</div>`
+ : x.monthly_payment!=null && x.monthly_payment!==""
+   ? `<div class="premium-monthly">▣ <span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span></div>`
+   : `<div class="premium-monthly" style="visibility:hidden">Ruang</div>`
+}
     <div class="premium-divider bottom-divider"></div>
     <div class="premium-specs">
      ${x.bedrooms!=null&&x.bedrooms!==""?`<div>🛏 <span>${esc(x.bedrooms)} Bilik Tidur</span></div>`:""}
