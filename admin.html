@@ -231,6 +231,7 @@
       <div class="analytics-list">
         <div class="top" style="margin-bottom:8px"><div><h2>Top Properties View</h2></div><button id="refreshAnalytics" class="secondary" type="button">Refresh</button></div>
         <div id="topPropertiesAnalytics" class="muted">Loading...</div>
+        <div id="topPropertiesPagination" class="pagination"></div>
       </div>
     </div>
 
@@ -1013,6 +1014,69 @@ function getAnalyticsDateRange(){
   return {start:start.toISOString(),end:end.toISOString()};
 }
 
+let topPropertiesData = [];
+let topPropertiesPage = 1;
+const topPropertiesPerPage = 5;
+
+function renderTopPropertiesPage() {
+  const container = $("topPropertiesAnalytics");
+  const pagination = $("topPropertiesPagination");
+
+  const totalPages = Math.ceil(
+    topPropertiesData.length / topPropertiesPerPage
+  );
+
+  if (!topPropertiesData.length) {
+    container.innerHTML =
+      '<div style="text-align:center;">Belum ada data Top Properties View.</div>';
+    pagination.innerHTML = "";
+    return;
+  }
+
+  const startIndex = (topPropertiesPage - 1) * topPropertiesPerPage;
+
+  const pageItems = topPropertiesData.slice(
+    startIndex,
+    startIndex + topPropertiesPerPage
+  );
+
+  container.innerHTML = pageItems.map((p, i) =>
+    `<div class="analytics-row">
+      <span>${startIndex + i + 1}. ${esc(p.estate_name || p.title)}</span>
+      <strong>${p.views} views</strong>
+    </div>`
+  ).join("");
+
+  let pages = "";
+
+  if (totalPages > 1) {
+    pages += `<button class="page-btn"
+      ${topPropertiesPage === 1 ? "disabled" : ""}
+      onclick="goToTopPropertiesPage(${topPropertiesPage - 1})">‹</button>`;
+
+    for (let p = 1; p <= totalPages; p++) {
+      pages += `<button class="page-btn ${p === topPropertiesPage ? "active" : ""}"
+        onclick="goToTopPropertiesPage(${p})">${p}</button>`;
+    }
+
+    pages += `<button class="page-btn"
+      ${topPropertiesPage === totalPages ? "disabled" : ""}
+      onclick="goToTopPropertiesPage(${topPropertiesPage + 1})">›</button>`;
+  }
+
+  pagination.innerHTML = pages;
+}
+
+window.goToTopPropertiesPage = function(page) {
+  const totalPages = Math.ceil(
+    topPropertiesData.length / topPropertiesPerPage
+  );
+
+  if (page < 1 || page > totalPages) return;
+
+  topPropertiesPage = page;
+  renderTopPropertiesPage();
+};
 async function loadAdminAnalytics(){
   $("analyticsVisitors").textContent="…";$("analyticsWhatsapp").textContent="…";$("analyticsPropertyViews").textContent="…";$("analyticsShares").textContent="…";$("topPropertiesAnalytics").textContent="Loading...";
   const range=getAnalyticsDateRange();
@@ -1038,10 +1102,12 @@ async function loadAdminAnalytics(){
       const map=new Map((props||[]).filter(p=>p.status!=="Sold").map(p=>[p.id,p]));
       const counts=new Map();
       rows.filter(e=>e.event_type==="property_view"&&e.property_id&&map.has(e.property_id)).forEach(e=>counts.set(e.property_id,(counts.get(e.property_id)||0)+1));
-      top=[...counts.entries()].map(([id,views])=>({...map.get(id),views})).sort((a,b)=>b.views-a.views).slice(0,10);
+      top=[...counts.entries()].map(([id,views])=>({...map.get(id),views})).sort((a,b)=>b.views-a.views).slice(0,50);
     }
   }
-  $("topPropertiesAnalytics").innerHTML=top.length?top.map((p,i)=>`<div class="analytics-row"><span>${i+1}. ${esc(p.estate_name || p.title)}</span><strong>${p.views} views</strong></div>`).join(""):"Belum ada data Top Properties View.";
+  topPropertiesData = top;
+topPropertiesPage = 1;
+renderTopPropertiesPage();
 }
 
 sb.auth.onAuthStateChange((_event, session)=>{
