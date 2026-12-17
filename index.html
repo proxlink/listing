@@ -225,8 +225,15 @@ const typeClass={
      <div class="listing-type-tag ${typeClass}"><span class="type-icon">${typeIcon}</span><span>${typeLabel}</span></div>
     </div>
     <div class="premium-divider"></div>
-    <div class="premium-price">${money(x.price)}</div>
-    ${x.monthly_payment!=null&&x.monthly_payment!==""?`<div class="premium-monthly">▣ <span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span></div>`:""}
+    <div class="premium-price">
+ ${x.listing_type==="Sewa" ? money(x.price)+"/bulan" : money(x.price)}
+</div>
+
+${x.listing_type!=="Sewa" && x.monthly_payment!=null && x.monthly_payment!=="" ? `
+ <div class="premium-monthly">
+  ▣ <span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span>
+ </div>
+` : ""}
     <div class="premium-divider bottom-divider"></div>
     <div class="premium-specs">
      ${x.bedrooms!=null&&x.bedrooms!==""?`<div>🛏 <span>${esc(x.bedrooms)} Bilik Tidur</span></div>`:""}
