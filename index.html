@@ -89,7 +89,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .property-title{font-size:12px;line-height:1.18;font-weight:950;color:#20252b;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .premium-location{display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.2;color:#64676c;min-width:0;overflow:hidden}.premium-location span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .listing-type-tag{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:5px;min-width:104px;padding:8px 10px;border-radius:12px;font-size:9px;font-weight:950;letter-spacing:.035em;white-space:nowrap}
-.tag-new{background:#edf8ef;color:#2e6b3d}.tag-subsale{background:#fff7e8;color:#9a6814}
+.tag-new{background:#edf8ef;color:#2e6b3d}.tag-subsale{background:#fff7e8;color:#9a6814}.tag-sewa{background:#eaf2ff;color:#2455a4}.tag-tanah{background:#f3eaff;color:#7041a6}
 .type-icon{font-size:13px;line-height:1;font-weight:900}
 .premium-divider{height:1px;background:#e5e2dc;margin:7px 0 7px}
 .premium-price{font-size:20px;line-height:1.05;font-weight:950;color:#00a600;letter-spacing:.01em}
@@ -189,8 +189,26 @@ function render(){
   const im=imgs(x),first=im[0]||"";
   const cls=x.status==="Available"?"badge available":x.status==="Reserved"?"badge reserved":"badge";
   const estate=String(x.estate_name||x.project_name||x.taman_name||"").trim();
-  const typeLabel=x.listing_type==="New"?"RUMAH BARU":"SUBSALE";
-  const typeIcon=x.listing_type==="New"?"⌂":"◆";
+  const typeLabel={
+  New:"RUMAH BARU",
+  Subsale:"SUBSALE",
+  Sewa:"SEWA",
+  Tanah:"TANAH"
+}[x.listing_type] || x.listing_type;
+
+const typeIcon={
+  New:"⌂",
+  Subsale:"◆",
+  Sewa:"⌂",
+  Tanah:"▰"
+}[x.listing_type] || "◆";
+
+const typeClass={
+  New:"tag-new",
+  Subsale:"tag-subsale",
+  Sewa:"tag-rent",
+  Tanah:"tag-land"
+}[x.listing_type] || "tag-subsale";
   return `<article class="card premium-card" onclick="goProperty('${esc(x.id)}')">
    <div class="photo premium-photo">${first?`<img src="${esc(first)}" alt="${esc(x.title)}" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;font-size:55px">🏠</div>`}
    <span class="${cls}">${esc(x.status||"")}</span>
@@ -204,7 +222,7 @@ function render(){
       <div class="property-title">${esc(x.title||"Property")}</div>
       ${x.location?`<div class="premium-location">📍 <span>${esc(x.location)}</span></div>`:""}
      </div>
-     <div class="listing-type-tag ${x.listing_type==="New"?"tag-new":"tag-subsale"}"><span class="type-icon">${typeIcon}</span><span>${typeLabel}</span></div>
+     <div class="listing-type-tag ${typeClass}"><span class="type-icon">${typeIcon}</span><span>${typeLabel}</span></div>
     </div>
     <div class="premium-divider"></div>
     <div class="premium-price">${money(x.price)}</div>
