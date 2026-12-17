@@ -1041,7 +1041,7 @@ async function loadAdminAnalytics(){
       top=[...counts.entries()].map(([id,views])=>({...map.get(id),views})).sort((a,b)=>b.views-a.views).slice(0,10);
     }
   }
-  $("topPropertiesAnalytics").innerHTML=top.length?top.map((p,i)=>`<div class="analytics-row"><span>${i+1}. ${esc(p.estate_name || p.title)}</span><strong>${p.views} views</strong></div>`).join(""):'<div style="text-align:center;">Belum ada data Top Properties View.</div>';
+  $("topPropertiesAnalytics").innerHTML=top.length?top.map((p,i)=>`<div class="analytics-row"><span>${i+1}. ${esc(p.estate_name || p.title)}</span><strong>${p.views} views</strong></div>`).join(""):"Belum ada data Top Properties View.";
 }
 
 sb.auth.onAuthStateChange((_event, session)=>{
