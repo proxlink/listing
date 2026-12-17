@@ -60,6 +60,12 @@ button,input{font:inherit}
 .share{display:block;text-align:center;border:1px solid #111;background:#111;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;margin-top:9px}
 footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .loading{grid-column:1/-1;text-align:center;padding:55px;color:#777}
+.pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:24px 0 8px}
+.pagination button{min-width:38px;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;cursor:pointer}
+.pagination button.active{background:#111;color:#fff;border-color:#111}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination-info{width:100%;text-align:center;color:var(--muted);font-size:12px;margin-top:3px}
+
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  .hero{padding-bottom:75px}.hero h1{margin-top:42px}.grid{grid-template-columns:1fr}.photo{height:245px}
@@ -87,27 +93,6 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .premium-specs{display:grid;grid-template-columns:1fr 1fr;align-items:center;color:#5c6065;font-size:10px;line-height:1.1;gap:0}.premium-specs>div{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}.premium-specs>div+div{border-left:1px solid #e1ded8}.premium-specs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.premium-card{height:390px}.premium-photo{height:235px;flex-basis:235px}.premium-info{height:155px;padding:10px 16px 8px}.premium-head{column-gap:10px}.estate-name{font-size:18px}.property-title{font-size:15px}.premium-location{font-size:11px}.listing-type-tag{min-width:104px;padding:8px 10px;font-size:9px}.premium-price{font-size:20px}.premium-specs{font-size:10px}}
 
-.pagination{
- display:flex;
- justify-content:center;
- gap:8px;
- margin:25px 0;
-}
-
-.page-btn{
- border:1px solid var(--line);
- background:#fff;
- padding:9px 15px;
- border-radius:8px;
- cursor:pointer;
- font-weight:800;
-}
-
-.page-btn.active{
- background:#111;
- color:#fff;
- border-color:#111;
-}
 </style>
 </head>
 <body>
@@ -139,7 +124,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 <option value="800000+">RM800,000 ke atas</option>
 </select></div>
  <div id="grid" class="grid"><div class="loading">Memuatkan listing...</div></div>
- <div id="pagination" class="pagination"></div>
+ <div id="pagination" class="pagination" aria-label="Pagination listing"></div>
 </main>
 <footer>© 2026 Carihouse.my. All Rights Reserved.</footer>
 
@@ -168,7 +153,7 @@ if(!sessionStorage.getItem("analytics_page_view")){
 }
 let listings=[],activeFilter="Available",activePriceFilter="All";
 let currentPage=1;
-const pageSize=12;
+const pageSize=12,maxListings=50;
 let currentGallery=[],currentGalleryIndex=0;
 let swipeStartX=0;
 const $=id=>document.getElementById(id);
@@ -183,7 +168,7 @@ async function load(){
 }
 function render(){
  const q=$("search").value.trim().toLowerCase();
- const rows=listings.filter(x=>{
+ const filteredRows=listings.filter(x=>{
   const f=activeFilter==="All" ? true : (activeFilter==="New" || activeFilter==="Subsale" ? (x.listing_type===activeFilter && x.status!=="Sold") : x.status===activeFilter);
   const price=Number(String(x.price??"").replace(/[^0-9.-]/g,""));
   const pf=activePriceFilter==="All" ? true :
@@ -194,15 +179,18 @@ function render(){
   const s=!q||[x.estate_name,x.title,x.location,x.listing_type,x.status,x.description].some(v=>String(v||"").toLowerCase().includes(q));
   return f&&pf&&s
  });
- $("count").textContent=`${rows.length} ${rows.length===1?"Listing":"Listings"}`;
- if(!rows.length){$("grid").innerHTML='<div class="empty">Tiada listing dijumpai.</div>';return}
+ const rows=filteredRows.slice(0,maxListings);
  const totalPages=Math.ceil(rows.length/pageSize);
-currentPage=Math.max(1,Math.min(currentPage,totalPages||1));
-
-const start=(currentPage-1)*pageSize;
-const pageRows=rows.slice(start,start+pageSize);
-
-$("grid").innerHTML=pageRows.map(x=>{
+ if(currentPage>totalPages)currentPage=Math.max(1,totalPages);
+ const startIndex=(currentPage-1)*pageSize;
+ const pageRows=rows.slice(startIndex,startIndex+pageSize);
+ $("count").textContent=`${rows.length} ${rows.length===1?"Listing":"Listings"}`;
+ if(!rows.length){
+  $("grid").innerHTML='<div class="empty">Tiada listing dijumpai.</div>';
+  $("pagination").innerHTML="";
+  return;
+ }
+ $("grid").innerHTML=pageRows.map(x=>{
   const im=imgs(x),first=im[0]||"";
   const cls=x.status==="Available"?"badge available":x.status==="Reserved"?"badge reserved":"badge";
   const estate=String(x.estate_name||x.project_name||x.taman_name||"").trim();
@@ -233,26 +221,40 @@ $("grid").innerHTML=pageRows.map(x=>{
     </div>
    </div>
   </article>`
-  }).join("");
+ }).join("")
+ renderPagination(totalPages,rows.length,startIndex,pageRows.length);
+}
 
-$("pagination").innerHTML=totalPages>1
- ? Array.from({length:totalPages},(_,i)=>`
-   <button class="page-btn ${currentPage===i+1?"active":""}" onclick="changePage(${i+1})">${i+1}</button>
- `).join("")
- : "";
+function renderPagination(totalPages,totalRows,startIndex,pageCount){
+ const el=$("pagination");
+ if(!el)return;
+ if(totalPages<=1){el.innerHTML="";return;}
+ let html=`<button type="button" onclick="changePage(${currentPage-1})" ${currentPage===1?"disabled":""} aria-label="Halaman sebelumnya">‹</button>`;
+ for(let page=1;page<=totalPages;page++){
+  html+=`<button type="button" class="${page===currentPage?"active":""}" onclick="changePage(${page})" ${page===currentPage?'aria-current="page"':""}>${page}</button>`;
+ }
+ html+=`<button type="button" onclick="changePage(${currentPage+1})" ${currentPage===totalPages?"disabled":""} aria-label="Halaman seterusnya">›</button>`;
+ html+=`<div class="pagination-info">Memaparkan ${startIndex+1}–${startIndex+pageCount} daripada ${totalRows} listing</div>`;
+ el.innerHTML=html;
+}
 
- window.changePage=(page)=>{
- currentPage=page;
+window.changePage=(page)=>{
+ const totalRows=Math.min(listings.length,maxListings);
+ const totalPages=Math.max(1,Math.ceil(totalRows/pageSize));
+ const nextPage=Math.max(1,Math.min(Number(page)||1,totalPages));
+ if(nextPage===currentPage)return;
+ currentPage=nextPage;
  render();
- window.scrollTo({top:document.querySelector(".wrap").offsetTop,behavior:"smooth"});
+ const grid=$("grid");
+ if(grid)grid.scrollIntoView({behavior:"smooth",block:"start"});
 };
 
 window.goProperty=(id)=>{
  window.location.href=`property.html?id=${encodeURIComponent(String(id))}`;
 };
-$("search").addEventListener("input",render);
-document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;render()});
-$("priceFilter").addEventListener("change",e=>{activePriceFilter=e.target.value;render()});
+$("search").addEventListener("input",()=>{currentPage=1;render()});
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;currentPage=1;render()});
+$("priceFilter").addEventListener("change",e=>{activePriceFilter=e.target.value;currentPage=1;render()});
 
 window.openModal=(id,fromUrl=false)=>{
  const x=listings.find(v=>String(v.id)===String(id));if(!x)return;window.currentPropertyId=id;
