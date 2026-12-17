@@ -216,7 +216,9 @@ function render(){
  const q=$("search").value.trim().toLowerCase();
  const rows=listings.filter(x=>{
   const f =activeFilter === "All" ? true : ["New", "Subsale", "Sewa", "Tanah"].includes(activeFilter) ? (x.listing_type === activeFilter && x.status !== "Sold") : x.status === activeFilter;
-  const price = Number(String(x.price ?? "").replace(/[^0-9.-]/g, ""));
+  const price = x.price == null || String(x.price).trim() === ""
+  ? NaN
+  : Number(String(x.price).replace(/[^0-9.-]/g, ""));
 
 const pf = activePriceFilter === "All" ? true :
   // Harga sewa
@@ -303,6 +305,10 @@ window.goProperty=(id)=>{
  window.location.href=`property.html?id=${encodeURIComponent(String(id))}`;
 };
 $("search").addEventListener("input",render);
+$("priceFilter").addEventListener("change", function(){
+  activePriceFilter = this.value;
+  render();
+});
 document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
  b.classList.add("active");
