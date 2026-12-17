@@ -29,7 +29,7 @@ button,input{font:inherit}
 .wrap{max-width:1180px;margin:auto;padding:4px 18px 45px}
 .meta{display:flex;justify-content:space-between;align-items:center;margin:18px 0 14px}
 .count{font-weight:900;font-size:18px}.muted{color:var(--muted);font-size:13px}.price-filter{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 42px 8px 11px;font-size:13px;font-weight:700;outline:0;cursor:pointer;min-width:155px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M5 7l4-4 4 4M5 11l4 4 4-4' fill='none' stroke='%23111111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px 18px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.045);cursor:pointer;transition:.18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
 .photo{height:245px;background:#e9e7e0;position:relative}
@@ -87,6 +87,27 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .premium-specs{display:grid;grid-template-columns:1fr 1fr;align-items:center;color:#5c6065;font-size:10px;line-height:1.1;gap:0}.premium-specs>div{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}.premium-specs>div+div{border-left:1px solid #e1ded8}.premium-specs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.premium-card{height:390px}.premium-photo{height:235px;flex-basis:235px}.premium-info{height:155px;padding:10px 16px 8px}.premium-head{column-gap:10px}.estate-name{font-size:18px}.property-title{font-size:15px}.premium-location{font-size:11px}.listing-type-tag{min-width:104px;padding:8px 10px;font-size:9px}.premium-price{font-size:20px}.premium-specs{font-size:10px}}
 
+.pagination{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin:25px 0;
+}
+
+.page-btn{
+ border:1px solid var(--line);
+ background:#fff;
+ padding:9px 15px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:800;
+}
+
+.page-btn.active{
+ background:#111;
+ color:#fff;
+ border-color:#111;
+}
 </style>
 </head>
 <body>
@@ -118,6 +139,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 <option value="800000+">RM800,000 ke atas</option>
 </select></div>
  <div id="grid" class="grid"><div class="loading">Memuatkan listing...</div></div>
+ <div id="pagination" class="pagination"></div>
 </main>
 <footer>© 2026 Carihouse.my. All Rights Reserved.</footer>
 
@@ -145,6 +167,8 @@ if(!sessionStorage.getItem("analytics_page_view")){
  trackEvent("page_view");
 }
 let listings=[],activeFilter="Available",activePriceFilter="All";
+let currentPage=1;
+const pageSize=12;
 let currentGallery=[],currentGalleryIndex=0;
 let swipeStartX=0;
 const $=id=>document.getElementById(id);
@@ -172,7 +196,13 @@ function render(){
  });
  $("count").textContent=`${rows.length} ${rows.length===1?"Listing":"Listings"}`;
  if(!rows.length){$("grid").innerHTML='<div class="empty">Tiada listing dijumpai.</div>';return}
- $("grid").innerHTML=rows.map(x=>{
+ const totalPages=Math.ceil(rows.length/pageSize);
+currentPage=Math.max(1,Math.min(currentPage,totalPages||1));
+
+const start=(currentPage-1)*pageSize;
+const pageRows=rows.slice(start,start+pageSize);
+
+$("grid").innerHTML=pageRows.map(x=>{
   const im=imgs(x),first=im[0]||"";
   const cls=x.status==="Available"?"badge available":x.status==="Reserved"?"badge reserved":"badge";
   const estate=String(x.estate_name||x.project_name||x.taman_name||"").trim();
@@ -203,8 +233,19 @@ function render(){
     </div>
    </div>
   </article>`
- }).join("")
-}
+  }).join("");
+
+$("pagination").innerHTML=totalPages>1
+ ? Array.from({length:totalPages},(_,i)=>`
+   <button class="page-btn ${currentPage===i+1?"active":""}" onclick="changePage(${i+1})">${i+1}</button>
+ `).join("")
+ : "";
+
+ window.changePage=(page)=>{
+ currentPage=page;
+ render();
+ window.scrollTo({top:document.querySelector(".wrap").offsetTop,behavior:"smooth"});
+};
 
 window.goProperty=(id)=>{
  window.location.href=`property.html?id=${encodeURIComponent(String(id))}`;
