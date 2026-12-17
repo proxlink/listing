@@ -140,12 +140,12 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 </div>
 
 <main class="wrap">
- <div class="meta"><div id="count" class="count">Loading...</div><select id="priceFilter" class="price-filter" aria-label="Filter harga rumah">
-<option value="All">Semua Harga</option>
-<option value="0-300000">Bawah RM300,000</option>
-<option value="300000-500000">RM300,000 – RM500,000</option>
-<option value="500000-800000">RM500,000 – RM800,000</option>
-<option value="800000+">RM800,000 ke atas</option>
+ <div class="meta"><div id="count" class="count">Loading...</div><select id="priceFilter" class="price-filter" aria-label="Filter harga">
+  <option value="All">Semua Harga</option>
+  <option value="0-300000">Bawah RM300,000</option>
+  <option value="300000-500000">RM300,000 – RM500,000</option>
+  <option value="500000-800000">RM500,000 – RM800,000</option>
+  <option value="800000+">RM800,000 keatas</option>
 </select></div>
  <div id="grid" class="grid"><div class="loading">Memuatkan listing...</div></div>
 </main>
@@ -187,12 +187,41 @@ async function load(){
  if(error){$("grid").innerHTML=`<div class="empty">Tidak dapat memuatkan listing.<br>${esc(error.message)}</div>`;return}
  listings=data||[];render();
 }
+function updatePriceFilterOptions(){
+ const priceFilter=$("priceFilter");
+ const isRent=activeFilter==="Sewa";
+
+ const options=isRent ? [
+  ["All","Semua Harga"],
+  ["rent-1000","Bawah RM1,000"],
+  ["rent-2000","RM1,001 - RM2,000"],
+  ["rent-3000","RM2,001 - RM3,000"],
+  ["rent-3000+","RM3,001 keatas"]
+ ] : [
+  ["All","Semua Harga"],
+  ["0-300000","Bawah RM300,000"],
+  ["300000-500000","RM300,000 – RM500,000"],
+  ["500000-800000","RM500,000 – RM800,000"],
+  ["800000+","RM800,000 ke atas"]
+ ];
+
+ priceFilter.innerHTML=options.map(([value,label])=>
+  `<option value="${value}">${label}</option>`
+ ).join("");
+
+ activePriceFilter="All";
+ priceFilter.value="All";
+}
 function render(){
  const q=$("search").value.trim().toLowerCase();
  const rows=listings.filter(x=>{
   const f =activeFilter === "All" ? true : ["New", "Subsale", "Sewa", "Tanah"].includes(activeFilter) ? (x.listing_type === activeFilter && x.status !== "Sold") : x.status === activeFilter;
   const price=Number(String(x.price??"").replace(/[^0-9.-]/g,""));
   const pf=activePriceFilter==="All" ? true :
+   activePriceFilter==="rent-1000" ? (Number.isFinite(price) && price<=1000) :
+   activePriceFilter==="rent-2000" ? (Number.isFinite(price) && price>1000 && price<=2000) :
+   activePriceFilter==="rent-3000" ? (Number.isFinite(price) && price>2000 && price<=3000) :
+   activePriceFilter==="rent-3000+" ? (Number.isFinite(price) && price>3000) :
    activePriceFilter==="0-300000" ? (Number.isFinite(price) && price<300000) :
    activePriceFilter==="300000-500000" ? (Number.isFinite(price) && price>=300000 && price<=500000) :
    activePriceFilter==="500000-800000" ? (Number.isFinite(price) && price>500000 && price<=800000) :
@@ -269,8 +298,13 @@ window.goProperty=(id)=>{
  window.location.href=`property.html?id=${encodeURIComponent(String(id))}`;
 };
 $("search").addEventListener("input",render);
-document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;render()});
-$("priceFilter").addEventListener("change",e=>{activePriceFilter=e.target.value;render()});
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ activeFilter=b.dataset.filter;
+ updatePriceFilterOptions();
+ render();
+});
 
 window.openModal=(id,fromUrl=false)=>{
  const x=listings.find(v=>String(v.id)===String(id));if(!x)return;window.currentPropertyId=id;
