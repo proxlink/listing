@@ -216,16 +216,21 @@ function render(){
  const q=$("search").value.trim().toLowerCase();
  const rows=listings.filter(x=>{
   const f =activeFilter === "All" ? true : ["New", "Subsale", "Sewa", "Tanah"].includes(activeFilter) ? (x.listing_type === activeFilter && x.status !== "Sold") : x.status === activeFilter;
-  const price=Number(String(x.price??"").replace(/[^0-9.-]/g,""));
-  const pf=activePriceFilter==="All" ? true :
-   activePriceFilter==="rent-1000" ? (Number.isFinite(price) && price<=1000) :
-   activePriceFilter==="rent-2000" ? (Number.isFinite(price) && price>1000 && price<=2000) :
-   activePriceFilter==="rent-3000" ? (Number.isFinite(price) && price>2000 && price<=3000) :
-   activePriceFilter==="rent-3000+" ? (Number.isFinite(price) && price>3000) :
-   activePriceFilter==="0-300000" ? (Number.isFinite(price) && price<300000) :
-   activePriceFilter==="300000-500000" ? (Number.isFinite(price) && price>=300000 && price<=500000) :
-   activePriceFilter==="500000-800000" ? (Number.isFinite(price) && price>500000 && price<=800000) :
-   activePriceFilter==="800000+" ? (Number.isFinite(price) && price>800000) : true;
+  const price = Number(String(x.price ?? "").replace(/[^0-9.-]/g, ""));
+
+const pf = activePriceFilter === "All" ? true :
+  // Harga sewa
+  activePriceFilter === "rent-1000" ? (Number.isFinite(price) && price <= 1000) :
+  activePriceFilter === "rent-2000" ? (Number.isFinite(price) && price > 1000 && price <= 2000) :
+  activePriceFilter === "rent-3000" ? (Number.isFinite(price) && price > 2000 && price <= 3000) :
+  activePriceFilter === "rent-3000+" ? (Number.isFinite(price) && price > 3000) :
+
+  // Harga jualan
+  activePriceFilter === "0-300000" ? (Number.isFinite(price) && price < 300000) :
+  activePriceFilter === "300000-500000" ? (Number.isFinite(price) && price >= 300000 && price <= 500000) :
+  activePriceFilter === "500000-800000" ? (Number.isFinite(price) && price > 500000 && price < 800000) :
+  activePriceFilter === "800000+" ? (Number.isFinite(price) && price >= 800000) :
+  true;
   const s=!q||[x.estate_name,x.title,x.location,x.listing_type,x.status,x.description].some(v=>String(v||"").toLowerCase().includes(q));
   return f&&pf&&s
  });
