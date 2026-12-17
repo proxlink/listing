@@ -102,9 +102,19 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   font-size:13px;
   color:#5f6267;
   font-weight:400;
-  margin-left:3px;
+  margin-left:2px;
 }
-  
+
+.premium-price-area{
+  display:flex;
+  flex-direction:column;
+}
+
+.rent-price-area{
+  height:39px;
+  justify-content:center;
+}
+
 </style>
 </head>
 <body>
@@ -232,18 +242,19 @@ const typeClass={
      <div class="listing-type-tag ${typeClass}"><span class="type-icon">${typeIcon}</span><span>${typeLabel}</span></div>
     </div>
     <div class="premium-divider"></div>
-    <div class="premium-price">
- ${x.listing_type==="Sewa"
-   ? `${money(x.price)}<span class="rent-period">/bulan</span>`
-   : money(x.price)}
-</div>
+    <div class="premium-price-area ${x.listing_type==="Sewa"?"rent-price-area":""}">
+  <div class="premium-price">
+    ${x.listing_type==="Sewa"
+      ? `${money(x.price)}<span class="rent-period">/bulan</span>`
+      : money(x.price)}
+  </div>
 
-${x.listing_type==="Sewa"
- ? `<div class="premium-monthly" style="visibility:hidden">Ruang</div>`
- : x.monthly_payment!=null && x.monthly_payment!==""
-   ? `<div class="premium-monthly">▣ <span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span></div>`
-   : `<div class="premium-monthly" style="visibility:hidden">Ruang</div>`
-}
+  ${x.listing_type!=="Sewa"
+    ? x.monthly_payment!=null && x.monthly_payment!==""
+      ? `<div class="premium-monthly">▣ <span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span></div>`
+      : `<div class="premium-monthly" style="visibility:hidden">Ruang</div>`
+    : ""}
+</div>
     <div class="premium-divider bottom-divider"></div>
     <div class="premium-specs">
      ${x.bedrooms!=null&&x.bedrooms!==""?`<div>🛏 <span>${esc(x.bedrooms)} Bilik Tidur</span></div>`:""}
