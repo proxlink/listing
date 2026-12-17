@@ -98,6 +98,13 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .premium-specs{display:grid;grid-template-columns:1fr 1fr;align-items:center;color:#5c6065;font-size:10px;line-height:1.1;gap:0}.premium-specs>div{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}.premium-specs>div+div{border-left:1px solid #e1ded8}.premium-specs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.premium-card{height:390px}.premium-photo{height:235px;flex-basis:235px}.premium-info{height:155px;padding:10px 16px 8px}.premium-head{column-gap:10px}.estate-name{font-size:18px}.property-title{font-size:12px}.premium-location{font-size:11px}.listing-type-tag{min-width:104px;padding:8px 10px;font-size:9px}.premium-price{font-size:20px}.premium-specs{font-size:10px}}
 
+.rent-period{
+  font-size:13px;
+  color:#000;
+  font-weight:400;
+  margin-left:3px;
+}
+  
 </style>
 </head>
 <body>
@@ -226,7 +233,9 @@ const typeClass={
     </div>
     <div class="premium-divider"></div>
     <div class="premium-price">
- ${x.listing_type==="Sewa" ? money(x.price)+" / bulan" : money(x.price)}
+ ${x.listing_type==="Sewa"
+   ? `${money(x.price)}<span class="rent-period"> /bulan</span>`
+   : money(x.price)}
 </div>
 
 ${x.listing_type==="Sewa"
