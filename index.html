@@ -173,7 +173,7 @@ async function load(){
 function render(){
  const q=$("search").value.trim().toLowerCase();
  const rows=listings.filter(x=>{
-  const f=activeFilter==="All" ? true : (activeFilter==="New" || activeFilter==="Subsale" ? (x.listing_type===activeFilter && x.status!=="Sold") : x.status===activeFilter);
+  const f =activeFilter === "All" ? true : ["New", "Subsale", "Sewa", "Tanah"].includes(activeFilter) ? (x.listing_type === activeFilter && x.status !== "Sold") : x.status === activeFilter;
   const price=Number(String(x.price??"").replace(/[^0-9.-]/g,""));
   const pf=activePriceFilter==="All" ? true :
    activePriceFilter==="0-300000" ? (Number.isFinite(price) && price<300000) :
