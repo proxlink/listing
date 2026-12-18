@@ -72,7 +72,32 @@ function syncFullscreen(){const img=$("fullscreenImg");if(img)img.src=currentGal
 $("fullscreenView").addEventListener("touchstart",e=>{swipeStartX=e.changedTouches[0].clientX});
 $("fullscreenView").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>=50){if(dx<0&&currentGalleryIndex<currentGallery.length-1)currentGalleryIndex++;else if(dx>0&&currentGalleryIndex>0)currentGalleryIndex--;syncFullscreen();}});
 $("fullscreenView").addEventListener("click",e=>{if(e.target===$("fullscreenView"))closeFullscreen(e)});
-window.shareListing=async title=>{try{if(!property)return;trackEvent("share_property",property.id);const url=location.href;if(navigator.share)await navigator.share({title,text:"Property: "+title,url});else{await navigator.clipboard.writeText(url);alert("Link property disalin.")}}catch(_){}};
+window.shareListing=async title=>{
+  try{
+    if(!property)return;
+
+    trackEvent("share_property",property.id);
+
+    const url=location.href;
+
+    const text=[
+      property.estate_name ? "Estate: "+property.estate_name : "",
+      property.title ? "Title: "+property.title : "",
+      property.location ? "Location: "+property.location : "",
+      "Link: "+url
+    ].filter(Boolean).join("\n");
+
+    if(navigator.share){
+      await navigator.share({
+        title: property.estate_name || property.title,
+        text: text
+      });
+    }else{
+      await navigator.clipboard.writeText(text);
+      alert("Maklumat property disalin.");
+    }
+  }catch(_){}
+};
 loadProperty();
 </script>
 </body>
