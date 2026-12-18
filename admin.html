@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
   <title>CariHouse.my - Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Storage deletion uses Supabase Edge Function -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     *{box-sizing:border-box}
     html{color-scheme:light}
-    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#dcdcdc;color:#171717}
+    body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#dcdcdc;
+  color:#171717;
+}
+
+button,input,select,textarea{
+  font-family:inherit;
+}
     .wrap{max-width:1050px;margin:auto;padding:20px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
     h1,h2{margin:0}
