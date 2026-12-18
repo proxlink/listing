@@ -81,9 +81,9 @@ window.shareListing=async title=>{
     const url=location.href;
 
     const text=[
-      property.estate_name ? "Estate: "+property.estate_name : "",
-      property.title ? "Title: "+property.title : "",
-      property.location ? "Location: "+property.location : "",
+      property.estate_name ? "Taman/Projek : "+property.estate_name : "",
+      property.title ? "Jenis : "+property.title : "",
+      property.location ? "Lokasi : "+property.location : "",
       "Link: "+url
     ].filter(Boolean).join("\n");
 
