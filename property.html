@@ -73,7 +73,6 @@ $("fullscreenView").addEventListener("touchstart",e=>{swipeStartX=e.changedTouch
 $("fullscreenView").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>=50){if(dx<0&&currentGalleryIndex<currentGallery.length-1)currentGalleryIndex++;else if(dx>0&&currentGalleryIndex>0)currentGalleryIndex--;syncFullscreen();}});
 $("fullscreenView").addEventListener("click",e=>{if(e.target===$("fullscreenView"))closeFullscreen(e)});
 
-
 window.shareListing=async title=>{
   try{
     if(!property)return;
@@ -82,11 +81,15 @@ window.shareListing=async title=>{
 
     const url=location.href;
 
+    const priceText=property.price!=null&&property.price!==""
+      ? "Harga : RM"+Number(property.price).toLocaleString("en-MY")+(property.listing_type==="Sewa"?"/bulan":"")
+      : "";
+
     const text=[
       property.estate_name ? "Taman/Projek : "+property.estate_name : "",
       property.title ? "Jenis Rumah : "+property.title : "",
       property.location ? "Lokasi : "+property.location : "",
-      property.price!=null&&property.price!=="" ? "Harga : RM"+Number(property.price).toLocaleString("en-MY") : "",
+      priceText,
       property.listing_type ? "Jenis/Tujuan : "+property.listing_type : "",
       "Link: "+url
     ].filter(Boolean).join("\n");
