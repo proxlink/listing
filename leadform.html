@@ -46,7 +46,7 @@
       display: flex; align-items: center; justify-content: center;
       background: #fff;
       box-shadow: 0 5px 20px rgba(0,0,0,.08);
-      color: #c8941d;
+      color: #2563EB;
     }
 
     .property-icon svg { width: 42px; height: 42px; }
@@ -58,7 +58,7 @@
       font-weight: 700;
     }
 
-    .form-header h1 span { display: block; color: #c8941d; }
+    .form-header h1 span { display: block; color: #2563EB; }
 
     .form-header p {
       margin-top: 16px;
@@ -79,13 +79,13 @@
       content: "";
       width: 35px;
       height: 1px;
-      background: #c8941d;
+      background: #2563EB;
     }
 
     .diamond {
       width: 10px;
       height: 10px;
-      background: #c8941d;
+      background: #2563EB;
       transform: rotate(45deg);
     }
 
@@ -101,7 +101,7 @@
       color: #26354d;
     }
 
-    label svg { width: 24px; height: 24px; color: #b98717; }
+    label svg { width: 24px; height: 24px; color: #2563EB; }
     .required { color: #d92d20; }
 
     input, select {
@@ -120,9 +120,59 @@
 
     input::placeholder { color: #98a2b3; }
 
+/* CSS TELEFON */
+.phone-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 62px;
+  border: 1px solid #d0d5dd;
+  border-radius: 13px;
+  background: #fff;
+  padding: 0 18px;
+  overflow: hidden;
+}
+
+.phone-prefix {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #98a2b3;
+  font-size: 16px;
+  margin-right: 5px;
+}
+
+.phone-input input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+.phone-input input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.phone-input:focus-within {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+/* TAMAT CSS TELEFON */
+
+input:focus, select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+
     input:focus, select:focus {
-      border-color: #c8941d;
-      box-shadow: 0 0 0 4px rgba(200,148,29,.12);
+      border-color: #2563EB;
+      box-shadow: 0 0 0 4px rgba(37,99,235,.12);
     }
 
     select { cursor: pointer; }
@@ -143,14 +193,14 @@
       font-weight: 700;
       letter-spacing: .5px;
       color: #fff;
-      background: linear-gradient(135deg,#d8a11c,#b87a00);
-      box-shadow: 0 10px 25px rgba(184,122,0,.25);
+      background: linear-gradient(135deg,#2563EB,#1D4ED8);
+      box-shadow: 0 10px 25px rgba(37,99,235,.25);
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
     .whatsapp-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(184,122,0,.35);
+      box-shadow: 0 14px 30px rgba(37,99,235,.35);
     }
 
     .whatsapp-btn:active { transform: scale(.98); }
@@ -172,7 +222,7 @@
       width: 21px;
       height: 21px;
       flex-shrink: 0;
-      color: #c8941d;
+      color: #2563EB;
       margin-top: 2px;
     }
 
@@ -200,9 +250,9 @@
         </svg>
       </div>
 
-      <h1>Berminat Dengan <span>Rumah Ini?</span></h1>
-      <p>Lengkapkan maklumat di bawah dan<br>agent akan membantu anda.</p>
-
+      <h1>Nak Jual Beli Sewa Rumah?<br>atau<span>Rumah Yang Anda Cari Tiada dalam Senarai?</span></h1>
+      <p>Lengkapkan maklumat di bawah dan<br>saya akan membantu anda.</p>
+      
       <div class="divider"><div class="diamond"></div></div>
     </div>
 
@@ -218,14 +268,17 @@
       </div>
 
       <div class="form-group">
-        <label>
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 0 0-1.173.417l-.97 1.293a1.062 1.062 0 0 1-1.21.38 12.035 12.035 0 0 1-7.143-7.143 1.062 1.062 0 0 1 .38-1.21l1.293-.97c.34-.255.5-.694.417-1.173L7.05 3.102A1.125 1.125 0 0 0 5.959 2.25H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
-          </svg>
-          No. WhatsApp <span class="required">*</span>
-        </label>
-        <input type="tel" id="phone" placeholder="Contoh: 0123456789" required>
-      </div>
+  <label>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 0 0-1.173.417l-.97 1.293a1.062 1.062 0 0 1-1.21.38 12.035 12.035 0 0 1-7.143-7.143 1.062 1.062 0 0 1 .38-1.21l1.293-.97c.34-.255.5-.694.417-1.173L7.05 3.102A1.125 1.125 0 0 0 5.959 2.25H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+    </svg>
+    No. WhatsApp <span class="required">*</span>
+  </label>
+
+  <div class="phone-input">
+    <input type="tel" id="phone" placeholder="Contoh: 0123456789" required>
+  </div>
+</div>
 
       <div class="form-group">
         <label>
@@ -234,7 +287,7 @@
           </svg>
           Email <span class="required">*</span>
         </label>
-        <input type="email" id="email" placeholder="Contoh: anda@email.com" required>
+        <input type="email" id="email" placeholder="Contoh: anda@gmail.com" required>
       </div>
 
       <div class="form-group">
@@ -242,15 +295,14 @@
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
           </svg>
-          Tujuan Membeli <span class="required">*</span>
+          Nak Jual /Beli /Sewakan / Menyewa? <span class="required">*</span>
         </label>
         <select id="purpose" required>
-          <option value="" selected disabled>Pilih tujuan membeli</option>
-          <option value="Beli Rumah Pertama">Beli Rumah Pertama</option>
-          <option value="Duduk Sendiri">Duduk Sendiri</option>
-          <option value="Pelaburan">Pelaburan</option>
-          <option value="Upgrade Rumah">Upgrade Rumah</option>
-          <option value="Masih Survey">Masih Survey</option>
+          <option value="" selected disabled>Pilih tujuan anda</option>
+          <option value="Jual Rumah">Jual Rumah</option>
+          <option value="Beli Rumah">Beli Rumah</option>
+          <option value="Sewakan Rumah">Sewakan Rumah</option>
+          <option value="Cari Rumah Sewa">Cari Rumah Sewa</option>
         </select>
       </div>
 
@@ -260,22 +312,18 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 0 0 9-9c0-5.25-9-9-9-9s-9 3.75-9 9a9 9 0 0 0 9 9Z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 12.75a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z"/>
           </svg>
-          Kawasan Diminati <span class="required">*</span>
+          Nyatakan Kawasan <span class="required">*</span>
         </label>
-        <select id="location" required>
-          <option value="" selected disabled>Pilih kawasan</option>
-          <option value="Melaka">Melaka</option>
-          <option value="Negeri Sembilan">Negeri Sembilan</option>
-          <option value="Selangor">Selangor</option>
-          <option value="Kuala Lumpur">Kuala Lumpur</option>
-        </select>
+        <input
+  type="text"
+  id="location"
+  placeholder="Contoh: Alor Gajah, Jasin, Melaka Tengah..."
+  required
+>
       </div>
 
       <button type="submit" class="whatsapp-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 11.812c0 4.39-3.858 7.938-8.625 7.938a9.24 9.24 0 0 1-4.035-.924L3.75 20.25l1.02-3.39a7.495 7.495 0 0 1-1.77-4.798c0-4.39 3.858-7.938 8.625-7.938s8.625 3.548 8.625 7.938Z"/>
-        </svg>
-        CHAT WHATSAPP
+        HANTAR
       </button>
 
       <div class="privacy">
@@ -288,27 +336,40 @@
   </div>
 
   <script>
-    document.getElementById("leadForm").addEventListener("submit", function(event) {
-      event.preventDefault();
+    
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC3IUvl90SnA3t4CwZB3boqCHGPSrR0hWGSHVT3CAMOQvBVs1KManS_BsnB5aVz1v8/exec";
 
-      // TUKAR NOMBOR WHATSAPP AGENT DI SINI
-      // Contoh format Malaysia: 60123456789
-      const WHATSAPP_NUMBER = "60178877475";
+document.getElementById("leadForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const purpose = document.getElementById("purpose").value;
-      const location = document.getElementById("location").value;
+  const WHATSAPP_NUMBER = "60178877475";
 
-      const message = `Hi, saya ${name}.
+  const name = document.getElementById("name").value.trim();
+
+  // Format nombor Malaysia secara automatik
+  let phoneDigits = document.getElementById("phone").value.replace(/\D/g, "");
+
+  if (phoneDigits.startsWith("60")) {
+    phoneDigits = phoneDigits.substring(2);
+  }
+
+  phoneDigits = phoneDigits.replace(/^0/, "");
+
+  const phone = "+60" + phoneDigits;
+
+  const email = document.getElementById("email").value.trim();
+  const purpose = document.getElementById("purpose").value;
+  const location = document.getElementById("location").value.trim();
+
+  // Bina mesej WhatsApp
+  const message = `Hi, saya ${name}.
 
 Saya berminat untuk mendapatkan maklumat mengenai hartanah.
 
 📱 No. WhatsApp: ${phone}
 📧 Email: ${email}
 
-🎯 Tujuan Membeli:
+🎯 Tujuan:
 ${purpose}
 
 📍 Kawasan Diminati:
@@ -316,14 +377,49 @@ ${location}
 
 Boleh saya dapatkan maklumat lanjut?`;
 
-      const whatsappURL =
-        "https://wa.me/" +
-        WHATSAPP_NUMBER +
-        "?text=" +
-        encodeURIComponent(message);
+  const whatsappURL =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
 
-      window.location.href = whatsappURL;
-    });
+  // Sediakan penghantaran ke Google Sheets
+  const iframe = document.createElement("iframe");
+  iframe.name = "googleSheetFrame";
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  const postForm = document.createElement("form");
+  postForm.method = "POST";
+  postForm.action = GOOGLE_SCRIPT_URL;
+  postForm.target = "googleSheetFrame";
+  postForm.style.display = "none";
+
+  const data = {
+    name: name,
+    phone: phone,
+    email: email,
+    purpose: purpose,
+    location: location
+  };
+
+  Object.entries(data).forEach(([key, value]) => {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = key;
+    input.value = value;
+    postForm.appendChild(input);
+  });
+
+  document.body.appendChild(postForm);
+
+  // Hantar data ke Google Sheets
+  postForm.submit();
+
+  // Buka WhatsApp
+  window.location.href = whatsappURL;
+});
+
   </script>
 </body>
 </html>
