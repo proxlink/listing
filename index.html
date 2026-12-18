@@ -140,7 +140,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 </div>
 
 <main class="wrap">
- <div class="meta"><div id="count" class="count">Loading...</div><select id="priceFilter" class="price-filter" aria-label="Filter harga">
+ <div class="meta"><div></div><select id="priceFilter" class="price-filter" aria-label="Filter harga">
   <option value="All">Semua Harga</option>
   <option value="0-300000">Bawah RM300,000</option>
   <option value="300000-500000">RM300,000 – RM500,000</option>
@@ -236,7 +236,6 @@ const pf = activePriceFilter === "All" ? true :
   const s=!q||[x.estate_name,x.title,x.location,x.listing_type,x.status,x.description].some(v=>String(v||"").toLowerCase().includes(q));
   return f&&pf&&s
  });
- $("count").textContent=`${rows.length} ${rows.length===1?"Listing":"Listings"}`;
  if(!rows.length){$("grid").innerHTML='<div class="empty">Tiada listing dijumpai.</div>';return}
  $("grid").innerHTML=rows.map(x=>{
   const im=imgs(x),first=im[0]||"";
