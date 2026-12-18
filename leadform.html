@@ -335,34 +335,49 @@ input:focus, select:focus {
     </form>
   </div>
 
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC3IUvl90SnA3t4CwZB3boqCHGPSrR0hWGSHVT3CAMOQvBVs1KManS_BsnB5aVz1v8/exec";
+    // Sambungan ke projek Supabase Carihouse
+    const SUPABASE_URL = "https://axaunfzdyqgqxtunlntw.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_fb-Fg80ze_LeA9onM19BUQ_XZAZOp-k";
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-document.getElementById("leadForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+    const WHATSAPP_NUMBER = "60178877475";
+    const leadForm = document.getElementById("leadForm");
+    const submitButton = leadForm.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.textContent.trim();
 
-  const WHATSAPP_NUMBER = "60178877475";
+    leadForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      if (!leadForm.reportValidity()) return;
 
-  const name = document.getElementById("name").value.trim();
+      const name = document.getElementById("name").value.trim();
 
-  // Format nombor Malaysia secara automatik
-  let phoneDigits = document.getElementById("phone").value.replace(/\D/g, "");
+      // Format nombor Malaysia secara automatik kepada +60
+      let phoneDigits = document.getElementById("phone").value.replace(/\D/g, "");
+      if (phoneDigits.startsWith("60")) {
+        phoneDigits = phoneDigits.substring(2);
+      }
+      phoneDigits = phoneDigits.replace(/^0/, "");
 
-  if (phoneDigits.startsWith("60")) {
-    phoneDigits = phoneDigits.substring(2);
-  }
+      if (!/^1[0-9]{8,9}$/.test(phoneDigits)) {
+        alert("Sila masukkan nombor telefon Malaysia yang sah. Contoh: 0123456789");
+        document.getElementById("phone").focus();
+        return;
+      }
 
-  phoneDigits = phoneDigits.replace(/^0/, "");
+      const phone = "+60" + phoneDigits;
+      const email = document.getElementById("email").value.trim();
+      const purpose = document.getElementById("purpose").value;
+      const location = document.getElementById("location").value.trim();
 
-  const phone = "+60" + phoneDigits;
-
-  const email = document.getElementById("email").value.trim();
-  const purpose = document.getElementById("purpose").value;
-  const location = document.getElementById("location").value.trim();
-
-  // Bina mesej WhatsApp
-  const message = `Hi, saya ${name}.
+      // Bina mesej WhatsApp
+      const message = `Hi, saya ${name}.
 
 Saya berminat untuk mendapatkan maklumat mengenai hartanah.
 
@@ -377,49 +392,41 @@ ${location}
 
 Boleh saya dapatkan maklumat lanjut?`;
 
-  const whatsappURL =
-    "https://wa.me/" +
-    WHATSAPP_NUMBER +
-    "?text=" +
-    encodeURIComponent(message);
+      const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 
-  // Sediakan penghantaran ke Google Sheets
-  const iframe = document.createElement("iframe");
-  iframe.name = "googleSheetFrame";
-  iframe.style.display = "none";
-  document.body.appendChild(iframe);
+      // Elakkan penghantaran berulang semasa proses simpanan
+      submitButton.disabled = true;
+      submitButton.textContent = "SEDANG HANTAR...";
 
-  const postForm = document.createElement("form");
-  postForm.method = "POST";
-  postForm.action = GOOGLE_SCRIPT_URL;
-  postForm.target = "googleSheetFrame";
-  postForm.style.display = "none";
+      try {
+        // Simpan maklumat prospek ke jadual leads dalam Supabase
+        const { error } = await supabaseClient
+          .from("leads")
+          .insert([{
+            name: name,
+            phone: phone,
+            email: email,
+            purpose: purpose,
+            location: location
+          }]);
 
-  const data = {
-    name: name,
-    phone: phone,
-    email: email,
-    purpose: purpose,
-    location: location
-  };
+        if (error) {
+          console.error("Supabase insert error:", error);
+          alert("Maaf, maklumat anda belum berjaya disimpan. Sila cuba sekali lagi.");
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+          return;
+        }
 
-  Object.entries(data).forEach(([key, value]) => {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = key;
-    input.value = value;
-    postForm.appendChild(input);
-  });
-
-  document.body.appendChild(postForm);
-
-  // Hantar data ke Google Sheets
-  postForm.submit();
-
-  // Buka WhatsApp
-  window.location.href = whatsappURL;
-});
-
+        // Buka WhatsApp hanya selepas rekod berjaya disimpan
+        window.location.href = whatsappURL;
+      } catch (error) {
+        console.error("Submission error:", error);
+        alert("Berlaku masalah sambungan. Sila cuba sekali lagi.");
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    });
   </script>
 </body>
 </html>
