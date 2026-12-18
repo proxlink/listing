@@ -336,6 +336,7 @@ input:focus, select:focus {
   </div>
 
   <!-- Supabase JS v2 -->
+  <!-- Supabase JS v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
@@ -350,19 +351,21 @@ input:focus, select:focus {
     const WHATSAPP_NUMBER = "60178877475";
     const leadForm = document.getElementById("leadForm");
     const submitButton = leadForm.querySelector('button[type="submit"]');
-    const originalButtonText = submitButton.textContent.trim();
 
-    leadForm.addEventListener("submit", async function(event) {
+    leadForm.addEventListener("submit", function(event) {
       event.preventDefault();
+
       if (!leadForm.reportValidity()) return;
 
       const name = document.getElementById("name").value.trim();
 
       // Format nombor Malaysia secara automatik kepada +60
-      let phoneDigits = document.getElementById("phone").value.replace(/\D/g, "");
+      let phoneDigits = document.getElementById("phone").value.replace(/\\D/g, "");
+
       if (phoneDigits.startsWith("60")) {
         phoneDigits = phoneDigits.substring(2);
       }
+
       phoneDigits = phoneDigits.replace(/^0/, "");
 
       if (!/^1[0-9]{8,9}$/.test(phoneDigits)) {
@@ -392,40 +395,52 @@ ${location}
 
 Boleh saya dapatkan maklumat lanjut?`;
 
-      const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      const whatsappURL =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
 
-      // Elakkan penghantaran berulang semasa proses simpanan
+      // Buka WhatsApp serta-merta dalam tab baharu.
+      // Halaman borang kekal terbuka untuk menyelesaikan simpanan Supabase.
+      const whatsappWindow = window.open(whatsappURL, "_blank");
+
+      // Jika browser menyekat pop-up, cuba buka WhatsApp dalam tab semasa
+      // selepas permintaan Supabase selesai.
+      const popupBlocked = !whatsappWindow;
+
+      // Elakkan klik berulang sementara rekod sedang dihantar
       submitButton.disabled = true;
       submitButton.textContent = "SEDANG HANTAR...";
 
-      try {
-        // Simpan maklumat prospek ke jadual leads dalam Supabase
-        const { error } = await supabaseClient
-          .from("leads")
-          .insert([{
-            name: name,
-            phone: phone,
-            email: email,
-            purpose: purpose,
-            location: location
-          }]);
-
-        if (error) {
-          console.error("Supabase insert error:", error);
-          alert("Maaf, maklumat anda belum berjaya disimpan. Sila cuba sekali lagi.");
+      // Simpan data secara senyap di belakang tabir.
+      // Tiada mesej ralat dipaparkan kepada pelanggan.
+      supabaseClient
+        .from("leads")
+        .insert([{
+          name: name,
+          phone: phone,
+          email: email,
+          purpose: purpose,
+          location: location
+        }])
+        .then(({ error }) => {
+          if (error) {
+            console.error("Supabase insert error:", error);
+          }
+        })
+        .catch((error) => {
+          console.error("Submission error:", error);
+        })
+        .finally(() => {
           submitButton.disabled = false;
-          submitButton.textContent = originalButtonText;
-          return;
-        }
+          submitButton.textContent = "HANTAR";
 
-        // Buka WhatsApp hanya selepas rekod berjaya disimpan
-        window.location.href = whatsappURL;
-      } catch (error) {
-        console.error("Submission error:", error);
-        alert("Berlaku masalah sambungan. Sila cuba sekali lagi.");
-        submitButton.disabled = false;
-        submitButton.textContent = originalButtonText;
-      }
+          // Fallback jika pop-up disekat oleh browser
+          if (popupBlocked) {
+            window.location.href = whatsappURL;
+          }
+        });
     });
   </script>
 </body>
