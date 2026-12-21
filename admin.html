@@ -1258,20 +1258,41 @@ async function loadLeads(){
 }
 
 async function saveLead(leadId, card){
+
   const status = card.querySelector(".lead-status").value;
   const notes = card.querySelector(".lead-notes").value.trim();
   const button = card.querySelector(".lead-save");
+
   button.disabled = true;
   button.textContent = "Menyimpan...";
-  const {error} = await sb.from("leads").update({status,notes}).eq("id",leadId);
+
+  const {error} = await sb.from("leads")
+    .update({status,notes})
+    .eq("id",leadId);
+
   button.disabled = false;
   button.textContent = "Simpan";
+
   if(error){
     showMsg($("leadsMessage"), "Gagal simpan perubahan: " + error.message);
     return;
   }
 
-  async function deleteLead(leadId, card){
+  const item = allLeads.find(x=>String(x.id)===String(leadId));
+
+  if(item){
+    item.status=status;
+    item.notes=notes;
+  }
+
+  showMsg($("leadsMessage"), "Status dan nota berjaya dikemaskini.", true);
+
+  renderLeads();
+}
+
+
+// FUNGSI DELETE PROSPEK
+async function deleteLead(leadId, card){
 
   const lead = allLeads.find(x=>String(x.id)===String(leadId));
 
@@ -1293,6 +1314,7 @@ async function saveLead(leadId, card){
     .eq("id", leadId);
 
   if(error){
+
     button.disabled = false;
     button.textContent = "DELETE";
 
@@ -1314,12 +1336,6 @@ async function saveLead(leadId, card){
     true
   );
 
-  renderLeads();
-}
-  
-  const item = allLeads.find(x=>String(x.id)===String(leadId));
-  if(item){ item.status=status; item.notes=notes; }
-  showMsg($("leadsMessage"), "Status dan nota berjaya dikemaskini.", true);
   renderLeads();
 }
 
