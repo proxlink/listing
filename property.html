@@ -17,14 +17,54 @@ button{font:inherit}
 .property-page{max-width:900px;margin:25px auto 45px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.045)}.back-home{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;border:1px solid var(--line);border-radius:12px;margin-top:9px}.back-home:hover{background:#f7f6f2}
 .gallery{background:#111}.mainimg{width:100%;height:500px;object-fit:contain;display:block;cursor:zoom-in;touch-action:pan-y}
 .thumbs{display:flex;gap:8px;overflow:auto;padding:10px}.thumb{width:78px;height:60px;object-fit:cover;border-radius:8px;opacity:.6;cursor:pointer;border:2px solid transparent}.thumb.selected{opacity:1;border-color:#fff}
-.detail{padding:23px}.detailtag{display:inline-block;background:#f0ece2;color:#795b27;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:900}
-.detail h2{font-size:30px;line-height:1.1;margin:11px 0 5px}.muted{color:var(--muted);font-size:13px}.detailprice{font-size:27px;font-weight:950;margin:14px 0 0}.detailmonthly-label{font-size:13px;font-weight:800;margin-top:9px}.detailmonthly{font-size:16px;font-weight:800;white-space:nowrap;margin-top:4px}
+.detail{padding:23px}
+
+.detailtag{
+  display:inline-block;
+  border-radius:12px;
+  padding:8px 10px;
+  font-size:9px;
+  font-weight:950;
+  letter-spacing:.035em;
+  white-space:nowrap;
+}
+
+.tag-new{background:#14532d;color:#fff}
+.tag-subsale{background:#991b1b;color:#fff}
+.tag-sewa{background:#1e40af;color:#fff}
+.tag-tanah{background:#6b21a8;color:#fff}
+
+.detail .estate-name{
+  font-size:30px;
+  line-height:1.1;
+  margin:11px 0 5px;
+  font-weight:900;
+}
+
+.detail .property-title{
+  font-size:16px;
+  line-height:1.4;
+  color:#777;
+  font-weight:600;
+  margin-top:5px;
+}
+
+.muted{color:var(--muted);font-size:13px}
+.detailprice{font-size:27px;font-weight:950;margin:14px 0 0}
+.detailmonthly-label{font-size:13px;font-weight:800;margin-top:9px}
+.detailmonthly{font-size:16px;font-weight:800;white-space:nowrap;margin-top:4px}
 .detailgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.spec{background:#f6f5f1;border-radius:13px;padding:13px;text-align:center}.spec b{display:block;font-size:16px}.spec span{display:block;color:#777;font-size:10px;margin-top:3px}
 .desc{white-space:pre-line;line-height:1.65;color:#444;font-size:14px}.wa{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;padding:15px;border-radius:12px;font-weight:900;margin-top:20px}
 .share{display:block;width:100%;text-align:center;border:1px solid #111;background:#111;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;margin-top:9px;cursor:pointer}
 .loading,.empty{max-width:900px;margin:60px auto;padding:30px;text-align:center;color:#777}.empty{color:#b91c1c}
 .fullscreen-view{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;touch-action:none}.fullscreen-view.open{display:flex}.fullscreen-img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}.fullscreen-close{position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:28px;line-height:44px;padding:0;z-index:2;cursor:pointer}
-@media(max-width:600px){.property-page{margin:0;border-radius:0;min-height:100dvh}.mainimg{height:320px}.detail h2{font-size:25px}.detailgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .property-page{margin:0;border-radius:0;min-height:100dvh}
+  .mainimg{height:320px}
+  .detail .estate-name{font-size:25px}
+  .detail .property-title{font-size:14px}
+  .detailgrid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
@@ -52,12 +92,28 @@ async function loadProperty(){
 }
 function renderProperty(){
  const x=property,im=currentGallery,first=im[0]||"";
+
+ const typeInfo={
+   New:{label:"RUMAH BARU",className:"tag-new"},
+   Subsale:{label:"SUBSALE",className:"tag-subsale"},
+   Sewa:{label:"SEWA",className:"tag-sewa"},
+   Tanah:{label:"TANAH",className:"tag-tanah"}
+ }[x.listing_type] || {
+   label:x.listing_type || "",
+   className:""
+ };
  $("propertyRoot").className="property-page";
  $("propertyRoot").innerHTML=`<div class="gallery">
  ${first?`<img id="mainimg" class="mainimg" src="${esc(first)}" alt="${esc(x.title)}">`:`<div class="mainimg" style="display:grid;place-items:center;color:white;font-size:70px">🏠</div>`}
  ${im.length>1?`<div class="thumbs">${im.map((u,i)=>`<img class="thumb ${i?"":"selected"}" src="${esc(u)}" onclick="changeImgIndex(${i})" alt="${esc(x.title)}">`).join("")}</div>`:""}</div>
- <div class="detail"><span class="detailtag">${esc(x.listing_type)} · ${esc(x.status||"Available")}</span>
- <h2>${esc(x.title)}</h2><div class="muted">📍 ${esc(x.location||"-")}</div><div class="detailprice" style="color:#16a34a;">${money(x.price)}${x.listing_type==="Sewa"?'<span style="font-size:13px;color:#888;font-weight:400;">/bulan</span>':""}</div>${!["Sewa","Tanah"].includes(x.listing_type)&&x.monthly_payment!=null&&x.monthly_payment!==""?`<div class="detailmonthly-label">Anggaran Bulanan</div><div class="detailmonthly">RM ${Number(x.monthly_payment).toLocaleString("en-MY")}/bulan</div>`:""}
+ <div class="detail">
+<span class="detailtag ${typeInfo.className}">${esc(typeInfo.label)}</span>
+
+${x.estate_name?`<h2 class="estate-name">${esc(x.estate_name)}</h2>`:""}
+
+<div class="property-title">${esc(x.title||"")}</div>
+
+<div class="muted">📍 ${esc(x.location||"-")}</div><div class="detailprice" style="color:#16a34a;">${money(x.price)}${x.listing_type==="Sewa"?'<span style="font-size:13px;color:#888;font-weight:400;">/bulan</span>':""}</div>${!["Sewa","Tanah"].includes(x.listing_type)&&x.monthly_payment!=null&&x.monthly_payment!==""?`<div class="detailmonthly-label">Anggaran Bulanan</div><div class="detailmonthly">RM ${Number(x.monthly_payment).toLocaleString("en-MY")}/bulan</div>`:""}
  <div class="detailgrid">${x.bedrooms!=null?`<div class="spec"><b>🛏 ${esc(x.bedrooms)}</b><span>Bilik Tidur</span></div>`:""}${x.bathrooms!=null?`<div class="spec"><b>🚿 ${esc(x.bathrooms)}</b><span>Bilik Air</span></div>`:""}${x.built_up?`<div class="spec"><b>${esc(x.built_up)}</b><span>Built-up</span></div>`:""}${x.land_area?`<div class="spec"><b>${esc(x.land_area)}</b><span>Land Area</span></div>`:""}</div>
  ${x.description?`<h3>Property Details</h3><div class="desc">${esc(x.description)}</div>`:""}
  ${x.whatsapp&&x.status!=="Sold"?`<a class="wa" target="_blank" rel="noopener" onclick="trackEvent('whatsapp_click','${esc(x.id)}')" href="https://wa.me/${"6"+String(x.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent("Hi, saya berminat dengan property: "+x.title+(x.location?" - "+x.location:""))}">💬 WhatsApp</a>`:""}
