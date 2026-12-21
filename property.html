@@ -90,7 +90,7 @@ window.shareListing=async title=>{
       property.title ? "Jenis Rumah : "+property.title : "",
       property.location ? "Lokasi : "+property.location : "",
       priceText,
-      property.listing_type ? "Jenis/Tujuan : "+(property.listing_type==="New"?"Rumah Baru":property.listing_type) : "",
+      property.listing_type ? "Kategori : "+(property.listing_type==="New"?"Rumah Baru":property.listing_type) : "",
       "Link: "+url
     ].filter(Boolean).join("\n");
 
