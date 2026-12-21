@@ -309,9 +309,21 @@
       </div>
       <div class="card">
         <div class="top" style="margin-bottom:14px">
-          <div><h2>Leads Management</h2><div class="muted">Rekod daripada Leadform</div></div>
-          <button id="refreshLeads" type="button" class="secondary">Refresh</button>
-        </div>
+  <div>
+    <h2>Leads Management</h2>
+    <div class="muted">Rekod daripada Leadform</div>
+  </div>
+
+  <div style="display:flex; gap:8px; align-items:center">
+    <button id="addLeadBtn" type="button" class="primary">
+      + Add Prospek
+    </button>
+
+    <button id="refreshLeads" type="button" class="secondary">
+      Refresh
+    </button>
+  </div>
+</div>
         <div class="leads-toolbar">
           <input id="leadsSearch" type="search" placeholder="🔍 Cari nama, telefon, email atau kawasan...">
           <select id="leadsStatusFilter" aria-label="Tapis status">
@@ -328,6 +340,59 @@
       </div>
     </div>
 
+<!-- MODAL ADD PROSPEK -->
+<div id="addLeadModal" class="modal-overlay" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true">
+
+    <div class="modal-head">
+      <h2>Add Prospek</h2>
+      <button id="closeAddLeadModal" type="button" class="modal-close">×</button>
+    </div>
+
+    <form id="addLeadForm">
+
+      <label>Nama Penuh *</label>
+      <input id="newLeadName" required placeholder="Nama prospek">
+
+      <label>No. Telefon / WhatsApp *</label>
+      <input id="newLeadPhone" type="tel" required placeholder="0123456789">
+
+      <label>Email</label>
+      <input id="newLeadEmail" type="email" placeholder="Email prospek">
+
+      <label>Tujuan Beli</label>
+      <select id="newLeadPurpose">
+        <option value="">Pilih tujuan</option>
+        <option value="Duduk Sendiri">Duduk Sendiri</option>
+        <option value="Pelaburan">Pelaburan</option>
+        <option value="Sewaan">Sewaan</option>
+      </select>
+
+      <label>Kawasan</label>
+      <input id="newLeadLocation" placeholder="Contoh: Melaka Tengah">
+
+      <label>Status Prospek</label>
+      <select id="newLeadStatus">
+        <option value="Baru">Baru</option>
+        <option value="Dihubungi">Dihubungi</option>
+        <option value="Follow Up">Follow Up</option>
+        <option value="Selesai">Selesai</option>
+      </select>
+
+      <label>Nota Admin</label>
+      <textarea id="newLeadNotes" placeholder="Catatan prospek..."></textarea>
+
+      <div class="actions">
+        <button type="button" id="cancelAddLead" class="secondary">Batal</button>
+        <button type="submit" id="saveNewLead" class="primary">Simpan Prospek</button>
+      </div>
+
+      <div id="addLeadMessage" class="msg"></div>
+
+    </form>
+  </div>
+</div>
+    
     <div id="addListingModal" class="modal-overlay" aria-hidden="true">
       <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="formTitle">
         <div class="modal-head"><h2 id="formTitle">Add Listing</h2><button id="closeAddListingModal" type="button" class="modal-close">×</button></div>
@@ -1361,6 +1426,86 @@ $("dashboardNav").addEventListener("click", ()=>{
 });
 
 $("refreshLeads").addEventListener("click", loadLeads);
+  // BUKA BORANG ADD PROSPEK
+function openAddLeadModal(){
+  $("addLeadModal").classList.add("open");
+  $("addLeadModal").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+// TUTUP BORANG
+function closeAddLeadModal(){
+  $("addLeadModal").classList.remove("open");
+  $("addLeadModal").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+// BUTTON EVENTS
+$("addLeadBtn").addEventListener("click", openAddLeadModal);
+
+$("closeAddLeadModal").addEventListener("click", closeAddLeadModal);
+
+$("cancelAddLead").addEventListener("click", closeAddLeadModal);
+
+$("addLeadModal").addEventListener("click", e=>{
+  if(e.target === $("addLeadModal")){
+    closeAddLeadModal();
+  }
+});
+
+
+// SIMPAN PROSPEK KE SUPABASE
+$("addLeadForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+
+  const button = $("saveNewLead");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+
+  try{
+
+    const payload = {
+      name: $("newLeadName").value.trim(),
+      phone: $("newLeadPhone").value.trim(),
+      email: $("newLeadEmail").value.trim(),
+      purpose: $("newLeadPurpose").value,
+      location: $("newLeadLocation").value.trim(),
+      status: $("newLeadStatus").value,
+      notes: $("newLeadNotes").value.trim()
+    };
+
+    const {error} = await sb
+      .from("leads")
+      .insert(payload);
+
+    if(error) throw error;
+
+    $("addLeadForm").reset();
+
+    closeAddLeadModal();
+
+    await loadLeads();
+
+    showMsg(
+      $("leadsMessage"),
+      "Prospek berjaya ditambah!",
+      true
+    );
+
+  }catch(error){
+
+    showMsg(
+      $("addLeadMessage"),
+      "Gagal tambah prospek: " + error.message
+    );
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "Simpan Prospek";
+
+  }
+});
 $("leadsSearch").addEventListener("input", renderLeads);
 $("leadsStatusFilter").addEventListener("change", renderLeads);
 $("leadsList").addEventListener("click", event=>{
