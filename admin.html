@@ -1227,7 +1227,10 @@ function renderLeads(){
             ${["Baru","Dihubungi","Follow Up","Selesai"].map(option=>`<option value="${option}" ${statusValue===option?"selected":""}>${option}</option>`).join("")}
           </select></div>
           <div><label>Nota Admin</label><textarea class="lead-notes" placeholder="Catatan perbualan / tindakan susulan...">${esc(lead.notes || "")}</textarea></div>
-          <button type="button" class="primary lead-save">Simpan</button>
+          <div class="row">
+  <button type="button" class="primary lead-save">Simpan</button>
+  <button type="button" class="danger lead-delete">Delete</button>
+</div>
         </div>
       </article>`;
   }).join("");
@@ -1267,6 +1270,53 @@ async function saveLead(leadId, card){
     showMsg($("leadsMessage"), "Gagal simpan perubahan: " + error.message);
     return;
   }
+
+  async function deleteLead(leadId, card){
+
+  const lead = allLeads.find(x=>String(x.id)===String(leadId));
+
+  if(!lead) return;
+
+  const confirmDelete = confirm(
+    `Adakah anda pasti mahu memadam prospek ini?\n\nNama: ${lead.name}\nTelefon: ${lead.phone}\n\nRekod ini akan dipadam secara kekal.`
+  );
+
+  if(!confirmDelete) return;
+
+  const button = card.querySelector(".lead-delete");
+
+  button.disabled = true;
+  button.textContent = "Memadam...";
+
+  const {error} = await sb.from("leads")
+    .delete()
+    .eq("id", leadId);
+
+  if(error){
+    button.disabled = false;
+    button.textContent = "DELETE";
+
+    showMsg(
+      $("leadsMessage"),
+      "Gagal memadam prospek: " + error.message
+    );
+
+    return;
+  }
+
+  allLeads = allLeads.filter(
+    x=>String(x.id)!==String(leadId)
+  );
+
+  showMsg(
+    $("leadsMessage"),
+    "Prospek berjaya dipadam.",
+    true
+  );
+
+  renderLeads();
+}
+  
   const item = allLeads.find(x=>String(x.id)===String(leadId));
   if(item){ item.status=status; item.notes=notes; }
   showMsg($("leadsMessage"), "Status dan nota berjaya dikemaskini.", true);
@@ -1298,10 +1348,23 @@ $("refreshLeads").addEventListener("click", loadLeads);
 $("leadsSearch").addEventListener("input", renderLeads);
 $("leadsStatusFilter").addEventListener("change", renderLeads);
 $("leadsList").addEventListener("click", event=>{
-  const button = event.target.closest(".lead-save");
-  if(!button) return;
-  const card = button.closest("[data-lead-id]");
-  if(card) saveLead(card.dataset.leadId, card);
+
+  const card = event.target.closest("[data-lead-id]");
+  if(!card) return;
+
+  const leadId = card.dataset.leadId;
+
+  const saveButton = event.target.closest(".lead-save");
+  const deleteButton = event.target.closest(".lead-delete");
+
+  if(saveButton){
+    saveLead(leadId, card);
+  }
+
+  if(deleteButton){
+    deleteLead(leadId, card);
+  }
+
 });
 
 sb.auth.onAuthStateChange((_event, session)=>{
