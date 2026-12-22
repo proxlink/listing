@@ -9,6 +9,7 @@
   <!-- Storage deletion uses Supabase Edge Function -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     *{box-sizing:border-box}
     html{color-scheme:light}
@@ -633,6 +634,10 @@
     <button id="refreshLeads" type="button" class="secondary">
       Refresh
     </button>
+
+     <button id="exportLeadsExcel" type="button" class="secondary">
+    Export
+  </button>
   </div>
 </div>
         <div class="leads-toolbar">
@@ -1948,6 +1953,61 @@ async function loadLeads(){
   renderLeads();
 }
 
+// EXPORT LEADS KE EXCEL
+function exportLeadsExcel(){
+
+  if(!leadsLoaded){
+    alert("Sila muatkan data Leads terlebih dahulu.");
+    return;
+  }
+
+  if(!allLeads.length){
+    alert("Tiada data prospek untuk dieksport.");
+    return;
+  }
+
+  const exportData = allLeads.map(lead=>({
+    "ID": lead.id,
+    "Nama Penuh": lead.name || "",
+    "No. Telefon": String(lead.phone || ""),
+    "Email": lead.email || "",
+    "Tujuan": lead.purpose || "",
+    "Kawasan": lead.location || "",
+    "Status": lead.status || "Baru",
+    "Nota Admin": lead.notes || "",
+    "Tarikh Diterima": formatLeadDate(lead.created_at)
+  }));
+
+  const worksheet = XLSX.utils.json_to_sheet(exportData);
+
+  worksheet["!cols"] = [
+    {wch:12},
+    {wch:25},
+    {wch:18},
+    {wch:30},
+    {wch:22},
+    {wch:22},
+    {wch:16},
+    {wch:40},
+    {wch:25}
+  ];
+
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    worksheet,
+    "Leads"
+  );
+
+  const today = new Date().toISOString().slice(0,10);
+
+  XLSX.writeFile(
+    workbook,
+    `CariHouse_Leads_${today}.xlsx`
+  );
+}
+  
 async function saveLead(leadId, card){
 
   const status = card.querySelector(".lead-status").value;
@@ -2052,6 +2112,7 @@ $("dashboardNav").addEventListener("click", ()=>{
 });
 
 $("refreshLeads").addEventListener("click", loadLeads);
+$("exportLeadsExcel").addEventListener("click", exportLeadsExcel);
   // BUKA BORANG ADD PROSPEK
 function openAddLeadModal(){
   $("addLeadModal").classList.add("open");
