@@ -354,10 +354,41 @@
 
 }
 
-/* ALIHKAN BUTANG KE KANAN - DESKTOP SAHAJA */
-@media(min-width:701px){
-  #leadsSection .top > div:last-child{
-    margin-right:-30px;
+/* LEADS HEADING LAYOUT */
+.leads-heading{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.leads-heading-title{
+  grid-column:2;
+  text-align:center;
+}
+
+.leads-heading-buttons{
+  grid-column:3;
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+  .leads-heading{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .leads-heading-title{
+    grid-column:1;
+    text-align:center;
+  }
+
+  .leads-heading-buttons{
+    grid-column:1;
+    width:100%;
   }
 }
     
@@ -497,13 +528,14 @@
         <div class="leads-stat"><span>Perlu Follow Up</span><strong id="leadsFollowUp">0</strong></div>
       </div>
       <div class="card">
-        <div class="top" style="margin-bottom:14px">
-  <div>
+        <div class="leads-heading">
+
+  <div class="leads-heading-title">
     <h2>Leads Management</h2>
     <div class="muted">Rekod daripada Leadform</div>
   </div>
 
-  <div style="display:flex; gap:8px; align-items:center">
+  <div class="leads-heading-buttons">
     <button id="addLeadBtn" type="button" class="primary">
       + Add Lead
     </button>
