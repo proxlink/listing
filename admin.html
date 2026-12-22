@@ -1439,6 +1439,14 @@ function renderAnalyticsCharts(rows, top, range){
 
   const type = $("analyticsRange").value;
 
+  const isHourly =
+  type === "today" ||
+  (
+    type === "custom" &&
+    $("analyticsStartDate").value === $("analyticsEndDate").value &&
+    $("analyticsStartDate").value !== ""
+  );
+
   let labels = [];
   let keys = [];
 
@@ -1452,7 +1460,7 @@ function renderAnalyticsCharts(rows, top, range){
   }
 
   // HARI INI: GRAF MENGIKUT JAM
-  if(type === "today"){
+  if(isHourly){
 
     const cursor = new Date(start);
     cursor.setHours(0,0,0,0);
@@ -1544,9 +1552,9 @@ function renderAnalyticsCharts(rows, top, range){
 
     let key;
 
-    if(type==="today"){
-      key=dateKey(d)+"-"+pad(d.getHours());
-    }
+    if(isHourly){
+  key=dateKey(d)+"-"+pad(d.getHours());
+}
     else if(type==="year"){
       key=d.getFullYear()+"-"+pad(d.getMonth()+1);
     }
@@ -1639,15 +1647,17 @@ plugins:{
     align:"center",
 
     labels:{
-      boxWidth:12,
-      boxHeight:12,
-      padding:20,
-      usePointStyle:true,
-      pointStyle:"circle",
+  boxWidth:10,
+  boxHeight:10,
+  padding:8,
+  usePointStyle:true,
+  pointStyle:"circle",
+  textAlign:"center",
 
-      textAlign:"center"
-    }
+  font:{
+    size:11
   }
+}
 },
         scales:{
           y:{
