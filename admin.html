@@ -1632,12 +1632,23 @@ function renderAnalyticsCharts(rows, top, range){
           mode:"index"
         },
 
-        plugins:{
-          legend:{
-            position:"bottom"
-          }
-        },
+plugins:{
+  legend:{
+    display:true,
+    position:"bottom",
+    align:"center",
 
+    labels:{
+      boxWidth:12,
+      boxHeight:12,
+      padding:20,
+      usePointStyle:true,
+      pointStyle:"circle",
+
+      textAlign:"center"
+    }
+  }
+},
         scales:{
           y:{
             beginAtZero:true,
