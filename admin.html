@@ -396,7 +396,7 @@
 /* ANALYTICS GRAPHS */
 .analytics-charts{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:1fr;
   gap:14px;
   margin-bottom:14px;
 }
@@ -501,22 +501,12 @@
 <div class="analytics-charts">
 
   <div class="analytics-chart-card">
-    <h2>Website Analytics Trend</h2>
-    <div class="analytics-chart-description">
-      Visitors, WhatsApp Click, Property Views & Share Click
-    </div>
+    <h2 style="text-align:center;">Website Analytics Trend</h2>
+<div class="analytics-chart-description" style="text-align:center;">
+  Visitors, WhatsApp Click, Property Views & Share Click
+</div>
     <div class="analytics-chart-container">
       <canvas id="analyticsTrendChart"></canvas>
-    </div>
-  </div>
-
-  <div class="analytics-chart-card">
-    <h2>Top 10 Properties View</h2>
-    <div class="analytics-chart-description">
-      Hartanah paling banyak dilihat
-    </div>
-    <div class="analytics-chart-container">
-      <canvas id="analyticsTopChart"></canvas>
     </div>
   </div>
 
