@@ -1692,15 +1692,16 @@ plugins:{
       }
     }
   );
-  // CUSTOM LEGEND UNTUK MOBILE
+    // CUSTOM LEGEND UNTUK MOBILE
   const legendContainer = $("analyticsTrendLegend");
 
   if(legendContainer){
     legendContainer.innerHTML = "";
 
-    analyticsTrendChart.data.datasets.forEach((dataset)=>{
+    analyticsTrendChart.data.datasets.forEach((dataset, index)=>{
       const item = document.createElement("div");
       item.className = "analytics-trend-legend-item";
+      item.style.cursor = "pointer";
 
       const marker = document.createElement("span");
       marker.className = "analytics-trend-legend-color";
@@ -1711,6 +1712,17 @@ plugins:{
 
       item.appendChild(marker);
       item.appendChild(label);
+
+      // KLIK UNTUK HIDE / SHOW GRAF
+      item.addEventListener("click", ()=>{
+        const visible = analyticsTrendChart.isDatasetVisible(index);
+
+        analyticsTrendChart.setDatasetVisibility(index, !visible);
+        analyticsTrendChart.update();
+
+        item.style.opacity = visible ? "0.4" : "1";
+      });
+
       legendContainer.appendChild(item);
     });
   }
