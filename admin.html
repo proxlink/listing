@@ -1672,52 +1672,6 @@ plugins:{
     }
   );
 
-  // GRAF TOP 10 PROPERTY
-  const top10 = top.slice(0,10);
-
-  if(analyticsTopChart){
-    analyticsTopChart.destroy();
-  }
-
-  analyticsTopChart = new Chart(
-    $("analyticsTopChart").getContext("2d"),
-    {
-      type:"bar",
-
-      data:{
-        labels:top10.map(p=>p.estate_name || p.title),
-
-        datasets:[{
-          label:"Property Views",
-          data:top10.map(p=>p.views),
-          backgroundColor:"#16a34a",
-          borderRadius:6
-        }]
-      },
-
-      options:{
-        indexAxis:"y",
-        responsive:true,
-        maintainAspectRatio:false,
-
-        plugins:{
-          legend:{
-            display:false
-          }
-        },
-
-        scales:{
-          x:{
-            beginAtZero:true,
-            ticks:{
-              precision:0
-            }
-          }
-        }
-      }
-    }
-  );
-
 }
 
 function renderTopPropertiesPage() {
