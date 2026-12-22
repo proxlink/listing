@@ -435,7 +435,37 @@
     height:260px;
   }
 }
-    
+
+.analytics-trend-legend{
+  display:none;
+}
+
+@media(max-width:700px){
+  .analytics-trend-legend{
+    display:grid;
+    grid-template-columns:repeat(2, max-content);
+    justify-content:center;
+    column-gap:16px;
+    row-gap:12px;
+    margin:12px auto 0;
+  }
+
+  .analytics-trend-legend-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+
+  .analytics-trend-legend-color{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    flex:0 0 9px;
+  }
+}
+  
   </style>
 </head>
 <body>
@@ -508,6 +538,7 @@
     <div class="analytics-chart-container">
       <canvas id="analyticsTrendChart"></canvas>
     </div>
+    <div id="analyticsTrendLegend" class="analytics-trend-legend"></div>
   </div>
 
 </div>
@@ -1632,7 +1663,7 @@ function renderAnalyticsCharts(rows, top, range){
 
 plugins:{
   legend:{
-    display:true,
+    display: window.innerWidth > 700,
     position:"bottom",
     align:"center",
 
@@ -1661,7 +1692,28 @@ plugins:{
       }
     }
   );
+  // CUSTOM LEGEND UNTUK MOBILE
+  const legendContainer = $("analyticsTrendLegend");
 
+  if(legendContainer){
+    legendContainer.innerHTML = "";
+
+    analyticsTrendChart.data.datasets.forEach((dataset)=>{
+      const item = document.createElement("div");
+      item.className = "analytics-trend-legend-item";
+
+      const marker = document.createElement("span");
+      marker.className = "analytics-trend-legend-color";
+      marker.style.backgroundColor = dataset.borderColor;
+
+      const label = document.createElement("span");
+      label.textContent = dataset.label;
+
+      item.appendChild(marker);
+      item.appendChild(label);
+      legendContainer.appendChild(item);
+    });
+  }
 }
 
 function renderTopPropertiesPage() {
