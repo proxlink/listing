@@ -1265,15 +1265,19 @@ async function deletePropertyImages(x){
 
 async function deletePropertyRecord(id){
   const x = allListings.find(v=>v.id===id);
+
   if(!x || !confirm(`Delete "${x.title}"?\n\nSemua gambar listing ini juga akan dipadam daripada Storage.`)) return;
 
   try{
-    // await deletePropertyImages(x);
+    // Padam gambar daripada Supabase Storage dahulu
+    await deletePropertyImages(x);
 
+    // Kemudian padam rekod listing
     const {error} = await sb.from("properties").delete().eq("id",id);
     if(error) throw error;
 
     await loadListings();
+
   }catch(err){
     alert(err.message || "Gagal delete listing.");
   }
