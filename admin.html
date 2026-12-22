@@ -172,6 +172,87 @@
       .lead-card-head{flex-direction:column}
     }
 
+/* EXPANDABLE LEADS */
+.lead-top-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.lead-expand{
+  flex:1;
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(130px,1.2fr) minmax(110px,1fr) minmax(100px,1fr) auto;
+  align-items:center;
+  gap:12px;
+  padding:10px;
+  background:#fff;
+  color:#222;
+  text-align:left;
+  border:0;
+}
+
+.lead-expand:hover{
+  background:#f8f8f8;
+}
+
+.lead-expand-name{
+  font-size:14px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+
+.lead-expand-info{
+  font-size:13px;
+  color:#555;
+  overflow-wrap:anywhere;
+}
+
+.lead-expand-hint{
+  color:#888;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.lead-top-row .lead-wa{
+  flex-shrink:0;
+}
+
+.lead-details{
+  margin-top:12px;
+  padding-top:14px;
+  border-top:1px solid #eee;
+}
+
+.lead-details[hidden]{
+  display:none !important;
+}
+
+.lead-details .lead-controls{
+  margin-top:14px;
+}
+
+@media(max-width:700px){
+  .lead-top-row{
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .lead-expand{
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+
+  .lead-expand-name{
+    grid-column:1/-1;
+  }
+
+  .lead-top-row .lead-wa{
+    width:100%;
+  }
+}
+    
   </style>
 </head>
 <body>
@@ -1256,6 +1337,7 @@ function formatLeadDate(value){
 function renderLeads(){
   const query = ($("leadsSearch").value || "").trim().toLowerCase();
   const status = $("leadsStatusFilter").value;
+
   const rows = allLeads.filter(lead=>{
     const values = [lead.name,lead.phone,lead.email,lead.purpose,lead.location,lead.notes].join(" ").toLowerCase();
     return (!query || values.includes(query)) && (status === "all" || (lead.status || "Baru") === status);
@@ -1275,28 +1357,65 @@ function renderLeads(){
     const phone = String(lead.phone || "");
     const wa = leadWhatsappUrl(phone);
     const statusValue = lead.status || "Baru";
+
     return `
       <article class="lead-card" data-lead-id="${esc(lead.id)}">
-        <div class="lead-card-head">
-          <div><h3>${esc(lead.name || "Tanpa nama")}</h3><div class="muted">Diterima: ${esc(formatLeadDate(lead.created_at))}</div></div>
+
+        <div class="lead-top-row">
+
+          <button type="button" class="lead-expand" aria-expanded="false">
+            <span class="lead-expand-name">
+              ${esc(lead.name || "Tanpa nama")}
+            </span>
+
+            <span class="lead-expand-info">
+              ${esc(phone || "-")}
+            </span>
+
+            <span class="lead-expand-info">
+              ${esc(lead.purpose || "-")}
+            </span>
+
+            <span class="lead-expand-hint">
+              + Lihat maklumat
+            </span>
+          </button>
+
           ${phone ? `<a class="lead-wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp Prospek ↗</a>` : ""}
+
         </div>
-        <div class="lead-meta">
-          <div><b>Telefon:</b> ${esc(phone || "-")}</div>
-          <div><b>Email:</b> ${esc(lead.email || "-")}</div>
-          <div><b>Tujuan:</b> ${esc(lead.purpose || "-")}</div>
-          <div><b>Kawasan:</b> ${esc(lead.location || "-")}</div>
+
+        <div class="lead-details" hidden>
+
+          <div class="lead-meta">
+            <div><b>Email:</b> ${esc(lead.email || "-")}</div>
+            <div><b>Kawasan:</b> ${esc(lead.location || "-")}</div>
+            <div><b>Tarikh diterima:</b> ${esc(formatLeadDate(lead.created_at))}</div>
+          </div>
+
+          <div class="lead-controls">
+
+            <div>
+              <label>Status Prospek</label>
+              <select class="lead-status">
+                ${["Baru","Dihubungi","Follow Up","Selesai"].map(option=>`<option value="${option}" ${statusValue===option?"selected":""}>${option}</option>`).join("")}
+              </select>
+            </div>
+
+            <div>
+              <label>Nota Admin</label>
+              <textarea class="lead-notes" placeholder="Catatan perbualan / tindakan susulan...">${esc(lead.notes || "")}</textarea>
+            </div>
+
+            <div class="row">
+              <button type="button" class="primary lead-save">Simpan</button>
+              <button type="button" class="danger lead-delete">Delete</button>
+            </div>
+
+          </div>
+
         </div>
-        <div class="lead-controls">
-          <div><label>Status Prospek</label><select class="lead-status">
-            ${["Baru","Dihubungi","Follow Up","Selesai"].map(option=>`<option value="${option}" ${statusValue===option?"selected":""}>${option}</option>`).join("")}
-          </select></div>
-          <div><label>Nota Admin</label><textarea class="lead-notes" placeholder="Catatan perbualan / tindakan susulan...">${esc(lead.notes || "")}</textarea></div>
-          <div class="row">
-  <button type="button" class="primary lead-save">Simpan</button>
-  <button type="button" class="danger lead-delete">Delete</button>
-</div>
-        </div>
+
       </article>`;
   }).join("");
 }
@@ -1513,6 +1632,21 @@ $("leadsList").addEventListener("click", event=>{
   const card = event.target.closest("[data-lead-id]");
   if(!card) return;
 
+  const expandButton = event.target.closest(".lead-expand");
+
+  if(expandButton){
+    const details = card.querySelector(".lead-details");
+    const isExpanded = !details.hidden;
+
+    details.hidden = isExpanded;
+    expandButton.setAttribute("aria-expanded", String(!isExpanded));
+
+    const hint = expandButton.querySelector(".lead-expand-hint");
+    hint.textContent = isExpanded ? "+ Lihat maklumat" : "− Tutup maklumat";
+
+    return;
+  }
+  
   const leadId = card.dataset.leadId;
 
   const saveButton = event.target.closest(".lead-save");
