@@ -8,6 +8,7 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
   <!-- Storage deletion uses Supabase Edge Function -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     *{box-sizing:border-box}
     html{color-scheme:light}
@@ -391,6 +392,49 @@
     width:100%;
   }
 }
+
+/* ANALYTICS GRAPHS */
+.analytics-charts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:14px;
+}
+
+.analytics-chart-card{
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 3px 18px rgba(0,0,0,.06);
+  min-width:0;
+}
+
+.analytics-chart-card h2{
+  font-size:17px;
+  margin-bottom:6px;
+}
+
+.analytics-chart-description{
+  font-size:12px;
+  color:#777;
+  margin-bottom:16px;
+}
+
+.analytics-chart-container{
+  position:relative;
+  width:100%;
+  height:280px;
+}
+
+@media(max-width:700px){
+  .analytics-charts{
+    grid-template-columns:1fr;
+  }
+
+  .analytics-chart-container{
+    height:260px;
+  }
+}
     
   </style>
 </head>
@@ -453,6 +497,31 @@
     </div>
 
     <div id="analyticsSection" class="section-view active">
+      <!-- ANALYTICS GRAPHS -->
+<div class="analytics-charts">
+
+  <div class="analytics-chart-card">
+    <h2>Website Analytics Trend</h2>
+    <div class="analytics-chart-description">
+      Visitors, WhatsApp Click, Property Views & Share Click
+    </div>
+    <div class="analytics-chart-container">
+      <canvas id="analyticsTrendChart"></canvas>
+    </div>
+  </div>
+
+  <div class="analytics-chart-card">
+    <h2>Top 10 Properties View</h2>
+    <div class="analytics-chart-description">
+      Hartanah paling banyak dilihat
+    </div>
+    <div class="analytics-chart-container">
+      <canvas id="analyticsTopChart"></canvas>
+    </div>
+  </div>
+
+</div>
+<!-- END ANALYTICS GRAPHS -->
       <div class="analytics-grid">
         <div class="analytics-card"><div class="analytics-label">Website Visitors</div><div id="analyticsVisitors" class="analytics-number">0</div></div>
         <div class="analytics-card"><div class="analytics-label">WhatsApp Agent Click</div><div id="analyticsWhatsapp" class="analytics-number">0</div></div>
@@ -1363,6 +1432,272 @@ let topPropertiesData = [];
 let topPropertiesPage = 1;
 const topPropertiesPerPage = 5;
 
+let analyticsTrendChart = null;
+let analyticsTopChart = null;
+
+function renderAnalyticsCharts(rows, top, range){
+
+  const type = $("analyticsRange").value;
+
+  let labels = [];
+  let keys = [];
+
+  const start = new Date(range.start);
+  const end = new Date(range.end);
+
+  const pad = n => String(n).padStart(2,"0");
+
+  function dateKey(d){
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  }
+
+  // HARI INI: GRAF MENGIKUT JAM
+  if(type === "today"){
+
+    const cursor = new Date(start);
+    cursor.setHours(0,0,0,0);
+
+    for(let h=0;h<24;h++){
+      const d = new Date(cursor);
+      d.setHours(h);
+
+      keys.push(dateKey(d)+"-"+pad(h));
+      labels.push(pad(h)+":00");
+    }
+
+  }
+
+  // SETAHUN: GRAF MENGIKUT BULAN
+  else if(type === "year"){
+
+    const cursor = new Date(
+      start.getFullYear(),
+      start.getMonth(),
+      1
+    );
+
+    const last = new Date(
+      end.getFullYear(),
+      end.getMonth(),
+      1
+    );
+
+    while(cursor < last){
+
+      keys.push(
+        cursor.getFullYear()+"-"+pad(cursor.getMonth()+1)
+      );
+
+      labels.push(
+        cursor.toLocaleDateString("en-MY",{
+          month:"short"
+        })
+      );
+
+      cursor.setMonth(cursor.getMonth()+1);
+    }
+
+  }
+
+  // 7 HARI, BULAN DAN CUSTOM DATE: GRAF MENGIKUT HARI
+  else{
+
+    const cursor = new Date(start);
+    cursor.setHours(0,0,0,0);
+
+    const last = new Date(end);
+    last.setDate(last.getDate()-1);
+    last.setHours(0,0,0,0);
+
+    while(cursor <= last){
+
+      keys.push(dateKey(cursor));
+
+      labels.push(
+        cursor.toLocaleDateString("en-MY",{
+          day:"2-digit",
+          month:"short"
+        })
+      );
+
+      cursor.setDate(cursor.getDate()+1);
+    }
+  }
+
+  const counts = {
+    visitors:{},
+    whatsapp:{},
+    propertyViews:{},
+    shares:{}
+  };
+
+  keys.forEach(k=>{
+    counts.visitors[k]=0;
+    counts.whatsapp[k]=0;
+    counts.propertyViews[k]=0;
+    counts.shares[k]=0;
+  });
+
+  rows.forEach(e=>{
+
+    const d = new Date(e.created_at);
+
+    let key;
+
+    if(type==="today"){
+      key=dateKey(d)+"-"+pad(d.getHours());
+    }
+    else if(type==="year"){
+      key=d.getFullYear()+"-"+pad(d.getMonth()+1);
+    }
+    else{
+      key=dateKey(d);
+    }
+
+    if(!(key in counts.visitors)) return;
+
+    if(e.event_type==="page_view"){
+      counts.visitors[key]++;
+    }
+
+    if(e.event_type==="whatsapp_click"){
+      counts.whatsapp[key]++;
+    }
+
+    if(e.event_type==="property_view"){
+      counts.propertyViews[key]++;
+    }
+
+    if([
+      "share_property",
+      "share_click",
+      "share_property_click"
+    ].includes(e.event_type)){
+      counts.shares[key]++;
+    }
+
+  });
+
+  // GRAF TREND
+  if(analyticsTrendChart){
+    analyticsTrendChart.destroy();
+  }
+
+  analyticsTrendChart = new Chart(
+    $("analyticsTrendChart").getContext("2d"),
+    {
+      type:"line",
+
+      data:{
+        labels:labels,
+
+        datasets:[
+          {
+            label:"Website Visitors",
+            data:keys.map(k=>counts.visitors[k]),
+            borderColor:"#2563eb",
+            backgroundColor:"#2563eb",
+            tension:0.3
+          },
+          {
+            label:"WhatsApp Click",
+            data:keys.map(k=>counts.whatsapp[k]),
+            borderColor:"#16a34a",
+            backgroundColor:"#16a34a",
+            tension:0.3
+          },
+          {
+            label:"Property Views",
+            data:keys.map(k=>counts.propertyViews[k]),
+            borderColor:"#f59e0b",
+            backgroundColor:"#f59e0b",
+            tension:0.3
+          },
+          {
+            label:"Share Click",
+            data:keys.map(k=>counts.shares[k]),
+            borderColor:"#dc143c",
+            backgroundColor:"#dc143c",
+            tension:0.3
+          }
+        ]
+      },
+
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+
+        interaction:{
+          intersect:false,
+          mode:"index"
+        },
+
+        plugins:{
+          legend:{
+            position:"bottom"
+          }
+        },
+
+        scales:{
+          y:{
+            beginAtZero:true,
+            ticks:{
+              precision:0
+            }
+          }
+        }
+      }
+    }
+  );
+
+  // GRAF TOP 10 PROPERTY
+  const top10 = top.slice(0,10);
+
+  if(analyticsTopChart){
+    analyticsTopChart.destroy();
+  }
+
+  analyticsTopChart = new Chart(
+    $("analyticsTopChart").getContext("2d"),
+    {
+      type:"bar",
+
+      data:{
+        labels:top10.map(p=>p.estate_name || p.title),
+
+        datasets:[{
+          label:"Property Views",
+          data:top10.map(p=>p.views),
+          backgroundColor:"#16a34a",
+          borderRadius:6
+        }]
+      },
+
+      options:{
+        indexAxis:"y",
+        responsive:true,
+        maintainAspectRatio:false,
+
+        plugins:{
+          legend:{
+            display:false
+          }
+        },
+
+        scales:{
+          x:{
+            beginAtZero:true,
+            ticks:{
+              precision:0
+            }
+          }
+        }
+      }
+    }
+  );
+
+}
+
 function renderTopPropertiesPage() {
   const container = $("topPropertiesAnalytics");
   const pagination = $("topPropertiesPagination");
@@ -1453,6 +1788,7 @@ async function loadAdminAnalytics(){
   topPropertiesData = top;
 topPropertiesPage = 1;
 renderTopPropertiesPage();
+renderAnalyticsCharts(rows, top, range);
 }
 
 // =============================
