@@ -230,6 +230,40 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   text-overflow:clip;
 }
 
+/* PROFIL EJEN */
+.agent-section{background:#f7f6f2;padding:45px 18px}
+.agent-inner{max-width:1144px;margin:auto;display:grid;grid-template-columns:260px 1fr;gap:35px;align-items:center}
+.agent-photo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;background:#e8e2d5}
+.agent-label{font-size:11px;font-weight:900;letter-spacing:2px;color:#a7863e}
+.agent-name{font-size:30px;font-weight:900;margin:9px 0}
+.agent-role{font-size:13px;font-weight:800;color:#dc143c}
+.agent-desc{font-size:14px;line-height:1.8;color:#555;margin:15px 0}
+.agent-services{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.agent-services span{background:#fff;border:1px solid #e8e6df;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700}
+.agent-contact{display:inline-block;background:#dc143c;color:#fff;text-decoration:none;padding:13px 20px;border-radius:9px;font-size:13px;font-weight:900}
+
+/* FOOTER */
+.site-footer{background:#171717;color:#fff;padding:38px 20px 18px}
+.footer-inner{max-width:1144px;margin:auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+.footer-logo{font-size:25px;font-weight:900;margin-bottom:12px}
+.footer-logo span{color:#ffd400}
+.footer-desc{font-size:13px;line-height:1.7;color:#bbb;max-width:380px}
+.footer-title{font-size:13px;font-weight:900;margin-bottom:14px;color:#ffd400}
+.footer-links{display:flex;flex-direction:column;gap:11px}
+.footer-links a{font-size:13px;color:#ccc;text-decoration:none}
+.footer-links a:hover{color:#ffd400}
+.footer-disclaimer{font-size:11px;line-height:1.7;color:#999;margin-top:30px;padding-top:18px;border-top:1px solid #444}
+.footer-bottom{text-align:center;font-size:11px;color:#888;margin-top:18px}
+@media(max-width:600px){
+.agent-inner{grid-template-columns:1fr;gap:20px}
+.agent-photo{max-width:190px}
+.agent-name{font-size:25px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+.footer-brand{grid-column:1/-1}
+.footer-logo{font-size:23px}
+}
+
 </style>
 </head>
 <body>
@@ -291,7 +325,96 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 </select></div>
  <div id="grid" class="grid"><div class="loading">Memuatkan listing...</div></div>
 </main>
-<footer>© 2026 Carihouse.my. All Rights Reserved.</footer>
+
+<!-- PROFIL EJEN -->
+<section class="agent-section">
+  <div class="agent-inner">
+
+    <div>
+      <img class="agent-photo"
+           src="/agent-carihouse.jpg"
+           alt="Profil Ejen CariHouse.my">
+    </div>
+
+    <div>
+      <div class="agent-label">KENALI EJEN ANDA</div>
+      <div class="agent-name">Aizat</div>
+      <div class="agent-role">EJEN HARTANAH | CARIHOUSE.MY</div>
+
+      <p class="agent-desc">
+        Saya membantu pemilik memasarkan hartanah serta
+        membantu pembeli dan penyewa mencari kediaman
+        yang sesuai mengikut keperluan dan bajet mereka.
+        Saya menyediakan khidmat pemasaran, jual beli
+        dan sewaan hartanah di Melaka, Negeri Sembilan,
+        Selangor dan Kuala Lumpur.
+      </p>
+
+      <div class="agent-services">
+        <span>Jual Beli Rumah</span>
+        <span>Sewaan Hartanah</span>
+        <span>Pemasaran Hartanah</span>
+        <span>Bantuan Pemilik</span>
+      </div>
+
+      <a class="agent-contact"
+         href="https://wa.me/60178877475"
+         target="_blank">
+        Hubungi Saya Melalui WhatsApp →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER CARIHOUSE -->
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-logo">CariHouse<span>.my</span></div>
+        <div class="footer-desc">
+          Platform carian hartanah untuk jual beli dan
+          sewaan rumah. Temui hartanah pilihan anda
+          bersama CariHouse.my.
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">PAUTAN</div>
+        <div class="footer-links">
+          <a href="/">Halaman Utama</a>
+          <a href="/#properties">Senarai Hartanah</a>
+          <a href="/leadform">Hubungi Kami</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">PERKHIDMATAN</div>
+        <div class="footer-links">
+          <a href="/leadform">Jual Rumah</a>
+          <a href="/leadform">Sewakan Rumah</a>
+          <a href="/leadform">Pertanyaan</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-disclaimer">
+      <strong>Penafian:</strong> Maklumat hartanah dipaparkan
+      berdasarkan maklumat yang diberikan oleh pemilik
+      atau wakil hartanah. Pembeli dan penyewa digalakkan
+      mengesahkan maklumat sebelum membuat keputusan.
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 CariHouse.my. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
 
 <div id="modal" class="modal"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
 <div id="fullscreenView" class="fullscreen-view"><button class="fullscreen-close" onclick="closeFullscreen(event)" aria-label="Tutup">×</button><img id="fullscreenImg" class="fullscreen-img" src="" alt=""></div>
