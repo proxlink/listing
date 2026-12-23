@@ -457,13 +457,28 @@
 
 @media(max-width:700px){
   .analytics-trend-legend{
-    display:grid;
-    grid-template-columns:repeat(2, max-content);
-    justify-content:center;
-    column-gap:16px;
-    row-gap:12px;
-    margin:12px auto 0;
-  }
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  justify-content:center;
+  column-gap:16px;
+  row-gap:12px;
+  margin:12px auto 0;
+  width:100%;
+  max-width:360px;
+}
+
+.analytics-trend-legend-item{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:500;
+}
+
+.analytics-trend-legend-item:first-child{
+  grid-column:1/-1;
+}
 
   .analytics-trend-legend-item{
   display:flex;
