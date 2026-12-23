@@ -470,10 +470,15 @@
 .analytics-trend-legend-item{
   display:flex;
   align-items:center;
-  justify-content:flex-start;
+  justify-content:center;
   gap:8px;
   font-size:13px;
   font-weight:500;
+}
+
+.analytics-trend-legend-item:nth-child(3),
+.analytics-trend-legend-item:nth-child(5){
+  justify-content:flex-start;
 }
 
 .analytics-trend-legend-item:first-child{
