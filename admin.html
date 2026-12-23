@@ -1596,18 +1596,24 @@ function renderAnalyticsCharts(rows, top, range){
   }
 
   const counts = {
-    visitors:{},
-    whatsapp:{},
-    propertyViews:{},
-    shares:{}
-  };
+  visitors:{},
+  uniqueVisitors:{},
+  whatsapp:{},
+  propertyViews:{},
+  shares:{}
+};
+
+const uniqueVisitorSets = {};
 
   keys.forEach(k=>{
     counts.visitors[k]=0;
+    counts.uniqueVisitors[k]=0;
     counts.whatsapp[k]=0;
     counts.propertyViews[k]=0;
     counts.shares[k]=0;
-  });
+
+    uniqueVisitorSets[k]=new Set();
+});
 
   rows.forEach(e=>{
 
@@ -1628,8 +1634,12 @@ function renderAnalyticsCharts(rows, top, range){
     if(!(key in counts.visitors)) return;
 
     if(e.event_type==="page_view"){
-      counts.visitors[key]++;
-    }
+  counts.visitors[key]++;
+
+  if(e.visitor_id){
+    uniqueVisitorSets[key].add(e.visitor_id);
+  }
+}
 
     if(e.event_type==="whatsapp_click"){
       counts.whatsapp[key]++;
@@ -1649,6 +1659,10 @@ function renderAnalyticsCharts(rows, top, range){
 
   });
 
+keys.forEach(k=>{
+  counts.uniqueVisitors[k]=uniqueVisitorSets[k].size;
+});
+  
   // GRAF TREND
   if(analyticsTrendChart){
     analyticsTrendChart.destroy();
@@ -1668,6 +1682,13 @@ function renderAnalyticsCharts(rows, top, range){
             data:keys.map(k=>counts.visitors[k]),
             borderColor:"#2563eb",
             backgroundColor:"#2563eb",
+            tension:0.3
+          },
+          {
+            label:"Unique Visitors",
+            data:keys.map(k=>counts.uniqueVisitors[k]),
+            borderColor:"#9333ea",
+            backgroundColor:"#9333ea",
             tension:0.3
           },
           {
