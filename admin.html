@@ -75,7 +75,20 @@
     .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}.modal-overlay.open{display:flex}
     .modal-box{width:min(920px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:20px}
     .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.modal-close{background:#eee;color:#111;width:40px;height:40px;padding:0;font-size:22px}
-    .analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.analytics-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 18px rgba(0,0,0,.06)}.analytics-label{font-size:13px;color:#777;font-weight:700}.analytics-number{font-size:30px;font-weight:900;margin-top:8px;text-align:center}.analytics-card:nth-child(1) .analytics-label,.analytics-card:nth-child(1) .analytics-number{color:#2563eb}.analytics-card:nth-child(2) .analytics-label,.analytics-card:nth-child(2) .analytics-number{color:#16a34a}.analytics-card:nth-child(3) .analytics-label,.analytics-card:nth-child(3) .analytics-number{color:#f59e0b}.analytics-card:nth-child(4) .analytics-label,.analytics-card:nth-child(4) .analytics-number{color:#dc143c}.analytics-card{text-align:center}.analytics-filter{background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 3px 18px rgba(0,0,0,.06);margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.analytics-filter label{margin:0;font-size:13px}.analytics-filter select,.analytics-filter input{width:auto;min-width:150px}.analytics-custom-dates{display:none;align-items:center;gap:8px;flex-wrap:wrap}.analytics-custom-dates.show{display:flex}.analytics-list{background:#fff;border-radius:18px;padding:20px;box-shadow:0 3px 18px rgba(0,0,0,.06);margin-top:14px;margin-bottom:14px}.analytics-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #eee}.analytics-row:first-child{border-top:0}
+    .analytics-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.analytics-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 18px rgba(0,0,0,.06)}.analytics-label{font-size:13px;color:#777;font-weight:700}.analytics-number{font-size:30px;font-weight:900;margin-top:8px;text-align:center}.analytics-card:nth-child(1) .analytics-label,
+    .analytics-card:nth-child(1) .analytics-number{color:#2563eb}
+
+.analytics-card:nth-child(2) .analytics-label,
+.analytics-card:nth-child(2) .analytics-number{color:#9333ea}
+
+.analytics-card:nth-child(3) .analytics-label,
+.analytics-card:nth-child(3) .analytics-number{color:#16a34a}
+
+.analytics-card:nth-child(4) .analytics-label,
+.analytics-card:nth-child(4) .analytics-number{color:#f59e0b}
+
+.analytics-card:nth-child(5) .analytics-label,
+.analytics-card:nth-child(5) .analytics-number{color:#dc143c}.analytics-card{text-align:center}.analytics-filter{background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 3px 18px rgba(0,0,0,.06);margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.analytics-filter label{margin:0;font-size:13px}.analytics-filter select,.analytics-filter input{width:auto;min-width:150px}.analytics-custom-dates{display:none;align-items:center;gap:8px;flex-wrap:wrap}.analytics-custom-dates.show{display:flex}.analytics-list{background:#fff;border-radius:18px;padding:20px;box-shadow:0 3px 18px rgba(0,0,0,.06);margin-top:14px;margin-bottom:14px}.analytics-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #eee}.analytics-row:first-child{border-top:0}
     @media(max-width:700px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-filter{width:100%;max-width:100%;padding:14px;justify-content:center;box-sizing:border-box;overflow:visible}.analytics-filter label{width:100%;text-align:center}.analytics-filter select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.analytics-filter input{min-width:0;box-sizing:border-box}.analytics-custom-dates{width:100%;max-width:100%;min-width:0;box-sizing:border-box}.analytics-custom-dates.show{display:flex;width:100%;max-width:100%;min-width:0;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;box-sizing:border-box}.analytics-custom-dates input{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;box-sizing:border-box}.analytics-custom-dates .muted{flex:0 0 20px;width:20px;min-width:20px;text-align:center;font-size:0;white-space:nowrap;box-sizing:border-box}.analytics-custom-dates .muted::after{content:"-";font-size:28px;line-height:1}.analytics-custom-dates #applyCustomAnalytics{flex:0 0 100%;width:100%;max-width:100%;box-sizing:border-box;margin:8px 0 0}.modal-overlay{padding:10px}.modal-box{max-height:95vh;padding:14px}}
 
     /* House background - login & Add Listing only */
@@ -545,11 +558,31 @@
 </div>
 <!-- END ANALYTICS GRAPHS -->
       <div class="analytics-grid">
-        <div class="analytics-card"><div class="analytics-label">Website Visitors</div><div id="analyticsVisitors" class="analytics-number">0</div></div>
-        <div class="analytics-card"><div class="analytics-label">WhatsApp Agent Click</div><div id="analyticsWhatsapp" class="analytics-number">0</div></div>
-        <div class="analytics-card"><div class="analytics-label">Top Properties View</div><div id="analyticsPropertyViews" class="analytics-number">0</div></div>
-        <div class="analytics-card"><div class="analytics-label">Share Property Click</div><div id="analyticsShares" class="analytics-number">0</div></div>
-      </div>
+  <div class="analytics-card">
+    <div class="analytics-label">Website Visitors</div>
+    <div id="analyticsVisitors" class="analytics-number">0</div>
+  </div>
+
+  <div class="analytics-card">
+    <div class="analytics-label">Unique Visitors</div>
+    <div id="analyticsUniqueVisitors" class="analytics-number">0</div>
+  </div>
+
+  <div class="analytics-card">
+    <div class="analytics-label">WhatsApp Agent Click</div>
+    <div id="analyticsWhatsapp" class="analytics-number">0</div>
+  </div>
+
+  <div class="analytics-card">
+    <div class="analytics-label">Top Properties View</div>
+    <div id="analyticsPropertyViews" class="analytics-number">0</div>
+  </div>
+
+  <div class="analytics-card">
+    <div class="analytics-label">Share Property Click</div>
+    <div id="analyticsShares" class="analytics-number">0</div>
+  </div>
+</div>
       <div class="analytics-filter">
         <label for="analyticsRange">Filter Analytics</label>
         <select id="analyticsRange">
@@ -1797,17 +1830,19 @@ window.goToTopPropertiesPage = function(page) {
   renderTopPropertiesPage();
 };
 async function loadAdminAnalytics(){
-  $("analyticsVisitors").textContent="…";$("analyticsWhatsapp").textContent="…";$("analyticsPropertyViews").textContent="…";$("analyticsShares").textContent="…";$("topPropertiesAnalytics").textContent="Loading...";
+  $("analyticsVisitors").textContent="…";$("analyticsUniqueVisitors").textContent="…";$("analyticsWhatsapp").textContent="…";$("analyticsPropertyViews").textContent="…";$("analyticsShares").textContent="…";$("topPropertiesAnalytics").textContent="Loading...";
   const range=getAnalyticsDateRange();
-  if(range.invalid){$("analyticsVisitors").textContent="0";$("analyticsWhatsapp").textContent="0";$("analyticsPropertyViews").textContent="0";$("analyticsShares").textContent="0";return;}
+  if(range.invalid){$("analyticsUniqueVisitors").textContent="0";$("analyticsVisitors").textContent="0";$("analyticsWhatsapp").textContent="0";$("analyticsPropertyViews").textContent="0";$("analyticsShares").textContent="0";return;}
 
-  let query=sb.from("analytics_events").select("event_type,property_id,created_at").order("created_at",{ascending:false});
+  let query=sb.from("analytics_events").select("event_type,property_id,created_at,visitor_id").order("created_at",{ascending:false});
   query=query.gte("created_at",range.start).lt("created_at",range.end);
   const {data:events,error}=await query;
-  if(error){$("analyticsVisitors").textContent="0";$("analyticsWhatsapp").textContent="0";$("analyticsPropertyViews").textContent="0";$("analyticsShares").textContent="0";$("topPropertiesAnalytics").textContent="Analytics belum dapat dimuatkan: "+(error.message||"Unknown error");return;}
+  if(error){$("analyticsUniqueVisitors").textContent="0";$("analyticsVisitors").textContent="0";$("analyticsWhatsapp").textContent="0";$("analyticsPropertyViews").textContent="0";$("analyticsShares").textContent="0";$("topPropertiesAnalytics").textContent="Analytics belum dapat dimuatkan: "+(error.message||"Unknown error");return;}
 
   const rows=events||[];
+  const uniqueVisitors = new Set(rows.filter(e=>e.event_type==="page_view" && e.visitor_id).map(e=>e.visitor_id)).size;
   const visitors=rows.filter(e=>e.event_type==="page_view").length;
+  $("analyticsUniqueVisitors").textContent=uniqueVisitors.toLocaleString("en-MY");
   const whatsapp=rows.filter(e=>e.event_type==="whatsapp_click").length;
   const propertyViews=rows.filter(e=>e.event_type==="property_view").length;
   const shares=rows.filter(e=>["share_property","share_click","share_property_click"].includes(e.event_type)).length;
