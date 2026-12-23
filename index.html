@@ -256,12 +256,59 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .footer-disclaimer{font-size:11px;line-height:1.7;color:#999;margin-top:30px;padding-top:18px;border-top:1px solid #444}
 .footer-bottom{text-align:center;font-size:11px;color:#888;margin-top:18px}
 @media(max-width:600px){
-.agent-inner{grid-template-columns:1fr;gap:20px}
-.agent-photo{max-width:190px}
-.agent-name{font-size:25px}
-.footer-grid{grid-template-columns:1fr 1fr;gap:25px}
-.footer-brand{grid-column:1/-1}
-.footer-logo{font-size:23px}
+.agent-inner{
+  grid-template-columns:1fr;
+  gap:20px;
+  text-align:center;
+}
+
+.agent-photo{
+  display:block;
+  max-width:190px;
+  margin:0 auto;
+}
+
+.agent-name{
+  font-size:25px;
+}
+
+.agent-services{
+  justify-content:center;
+}
+
+.agent-contact{
+  background:#25D366;
+  color:#fff;
+}
+
+.footer-grid{
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.footer-brand{
+  grid-column:1/-1;
+}
+
+.footer-logo{
+  font-size:23px;
+}
+}
+
+/* Pusatkan jenama dan penerangan footer */
+.footer-brand{
+  text-align:center;
+}
+
+.footer-desc{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* Warna hijau butang WhatsApp */
+.agent-contact{
+  background:#25D366;
+  color:#fff;
 }
 
 </style>
