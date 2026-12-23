@@ -169,7 +169,7 @@ window.shareListing=async title=>{
       property.location ? "Lokasi : "+property.location : "",
       priceText,
       property.listing_type ? "Kategori : "+(property.listing_type==="New"?"Rumah Baru":property.listing_type) : "",
-      "Link: "+url
+      url
     ].filter(Boolean).join("\n");
 
     if(navigator.share){
