@@ -101,7 +101,22 @@ const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function money(v){return v==null||v===""?"Harga atas permintaan":"RM "+Number(v).toLocaleString("en-MY")}
 function imgs(x){return Array.isArray(x.images)?x.images:[]}
-async function trackEvent(eventType,propertyId=null){try{const {data}=await sb.auth.getSession();// Jangan rekod aktiviti admin.if(data.session) return;await sb.from("analytics_events").insert([{event_type:eventType,property_id:propertyId!=null?String(propertyId):null}]);}catch(err){console.warn("Analytics:",err?.message||err);}}
+async function trackEvent(eventType, propertyId = null) {
+  try {
+    const { data } = await sb.auth.getSession();
+
+    // Jangan rekod aktiviti admin.
+    if (data.session) return;
+
+    await sb.from("analytics_events").insert([{
+      event_type: eventType,
+      property_id: propertyId != null ? String(propertyId) : null
+    }]);
+
+  } catch (err) {
+    console.warn("Analytics:", err?.message || err);
+  }
+}
 async function loadProperty(){
  const id=new URLSearchParams(location.search).get("id");
  if(!id){$("propertyRoot").className="empty";$("propertyRoot").textContent="Listing tidak dijumpai.";return}
