@@ -699,6 +699,7 @@ searchInput.addEventListener("input",()=>{
     searchInput.value.length > 0
   );
 
+  currentPage=1;
   render();
 });
 
@@ -708,12 +709,14 @@ clearSearch.addEventListener("click",()=>{
 
   searchPanel.classList.remove("has-value");
 
+  currentPage=1;
   render();
 
   searchInput.focus();
 });
 $("priceFilter").addEventListener("change", function(){
   activePriceFilter = this.value;
+  currentPage=1;
   render();
 });
 document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
@@ -721,6 +724,8 @@ document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
  b.classList.add("active");
  activeFilter=b.dataset.filter;
  updatePriceFilterOptions();
+
+ currentPage=1;
  render();
 });
 
