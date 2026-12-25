@@ -144,6 +144,30 @@
 
     input::placeholder { color: #777777; }
 
+    /* RUANG CATATAN */
+    textarea {
+      width: 100%;
+      min-height: 125px;
+      border: 1px solid #d1d5db;
+      border-radius: 13px;
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #222222;
+      background: #ffffff;
+      outline: none;
+      resize: vertical;
+      transition: all .25s ease;
+    }
+
+    textarea::placeholder { color: #777777; }
+
+    textarea:focus {
+      border-color: #ffd400;
+      box-shadow: 0 0 0 3px rgba(255,212,0,.12);
+    }
+
 /* CSS TELEFON */
 .phone-input {
   display: flex;
@@ -261,6 +285,7 @@ input:focus, select:focus {
       .form-header p { font-size: 14px; }
       label { font-size: 14px; }
       input, select { height: 58px; font-size: 15px; }
+      textarea { min-height: 115px; font-size: 15px; }
       .whatsapp-btn { font-size: 17px; min-height: 62px; }
       .privacy {
   display: flex;
@@ -375,6 +400,16 @@ input:focus, select:focus {
 >
       </div>
 
+      <div class="form-group">
+        <label for="note">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h7.5M8.25 10.5h7.5m-7.5 3.75h4.5M6.75 3.75h10.5A2.25 2.25 0 0 1 19.5 6v12a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 18V6a2.25 2.25 0 0 1 2.25-2.25Z"/>
+          </svg>
+          Catatan
+        </label>
+        <textarea id="note" placeholder="Contoh: Bajet rumah RM300,000, mahu rumah 2 tingkat, atau maklumat tambahan..."></textarea>
+      </div>
+
       <button type="submit" class="whatsapp-btn">
         HANTAR
       </button>
@@ -431,6 +466,7 @@ input:focus, select:focus {
       const email = document.getElementById("email").value.trim();
       const purpose = document.getElementById("purpose").value;
       const location = document.getElementById("location").value.trim();
+      const note = document.getElementById("note").value.trim();
 
       // Bina mesej WhatsApp
       const message = `Hi, saya ${name}.
@@ -445,6 +481,9 @@ ${purpose}
 
 📍 Kawasan Diminati:
 ${location}
+
+📝 Catatan:
+${note || "Tiada"}
 
 Boleh saya dapatkan maklumat lanjut?`;
 
@@ -475,7 +514,8 @@ Boleh saya dapatkan maklumat lanjut?`;
           phone: phone,
           email: email,
           purpose: purpose,
-          location: location
+          location: location,
+          note: note
         }])
         .then(({ error }) => {
           if (error) {
