@@ -750,8 +750,8 @@
         <option value="Selesai">Selesai</option>
       </select>
 
-      <label>Nota Admin</label>
-      <textarea id="newLeadNotes" placeholder="Catatan prospek..."></textarea>
+      <label>Catatan Pelanggan</label>
+      <textarea id="newLeadNote" placeholder="Catatan pelanggan..."></textarea>
 
       <div class="actions">
         <button type="button" id="cancelAddLead" class="secondary">Batal</button>
@@ -1932,7 +1932,7 @@ function renderLeads(){
   const status = $("leadsStatusFilter").value;
 
   const rows = allLeads.filter(lead=>{
-    const values = [lead.name,lead.phone,lead.email,lead.purpose,lead.location,lead.notes].join(" ").toLowerCase();
+    const values = [lead.name,lead.phone,lead.email,lead.purpose,lead.location,lead.note].join(" ").toLowerCase();
     return (!query || values.includes(query)) && (status === "all" || (lead.status || "Baru") === status);
   });
 
@@ -1996,8 +1996,8 @@ function renderLeads(){
             </div>
 
             <div>
-              <label>Nota Admin</label>
-              <textarea class="lead-notes" placeholder="Catatan perbualan / tindakan susulan...">${esc(lead.notes || "")}</textarea>
+              <label>Catatan Pelanggan</label>
+              <textarea class="lead-note" placeholder="Catatan daripada pelanggan...">${esc(lead.note || "")}</textarea>
             </div>
 
             <div class="row">
@@ -2017,7 +2017,7 @@ async function loadLeads(){
   $("leadsList").innerHTML = '<div class="lead-empty">Sedang memuatkan prospek...</div>';
   $("leadsMessage").textContent = "";
   const {data,error} = await sb.from("leads")
-    .select("id,name,phone,email,purpose,location,status,notes,created_at")
+    .select("id,name,phone,email,purpose,location,status,note,created_at")
     .order("created_at", {ascending:false});
   if(error){
     allLeads = [];
@@ -2055,7 +2055,7 @@ function exportLeadsExcel(){
     "Tujuan": lead.purpose || "",
     "Kawasan": lead.location || "",
     "Status": lead.status || "Baru",
-    "Nota Admin": lead.notes || "",
+    "Catatan Pelanggan": lead.note || "",
     "Tarikh Diterima": formatLeadDate(lead.created_at)
   }));
 
@@ -2092,14 +2092,14 @@ function exportLeadsExcel(){
 async function saveLead(leadId, card){
 
   const status = card.querySelector(".lead-status").value;
-  const notes = card.querySelector(".lead-notes").value.trim();
+  const note = card.querySelector(".lead-note").value.trim();
   const button = card.querySelector(".lead-save");
 
   button.disabled = true;
   button.textContent = "Menyimpan...";
 
   const {error} = await sb.from("leads")
-    .update({status,notes})
+    .update({status,note})
     .eq("id",leadId);
 
   button.disabled = false;
@@ -2114,10 +2114,10 @@ async function saveLead(leadId, card){
 
   if(item){
     item.status=status;
-    item.notes=notes;
+    item.note=note;
   }
 
-  showMsg($("leadsMessage"), "Status dan nota berjaya dikemaskini.", true);
+  showMsg($("leadsMessage"), "Status dan catatan berjaya dikemaskini.", true);
 
   renderLeads();
 }
@@ -2239,7 +2239,7 @@ $("addLeadForm").addEventListener("submit", async e=>{
       purpose: $("newLeadPurpose").value,
       location: $("newLeadLocation").value.trim(),
       status: $("newLeadStatus").value,
-      notes: $("newLeadNotes").value.trim()
+      note: $("newLeadNote").value.trim()
     };
 
     const {error} = await sb
