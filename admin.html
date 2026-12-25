@@ -750,8 +750,8 @@
         <option value="Selesai">Selesai</option>
       </select>
 
-      <label>Nota Admin</label>
-      <textarea id="newLeadNotes" placeholder="Catatan prospek..."></textarea>
+      <label>Catatan / Follow Up</label>
+      <textarea id="newLeadNotes" placeholder="Catatan pelanggan dan tindakan susulan..."></textarea>
 
       <div class="actions">
         <button type="button" id="cancelAddLead" class="secondary">Batal</button>
@@ -1996,8 +1996,8 @@ function renderLeads(){
             </div>
 
             <div>
-              <label>Nota Admin</label>
-              <textarea class="lead-notes" placeholder="Catatan perbualan / tindakan susulan...">${esc(lead.notes || "")}</textarea>
+              <label>Catatan / Follow Up</label>
+              <textarea class="lead-notes" placeholder="Catatan pelanggan dan tindakan susulan...">${esc(lead.notes || "")}</textarea>
             </div>
 
             <div class="row">
@@ -2055,7 +2055,7 @@ function exportLeadsExcel(){
     "Tujuan": lead.purpose || "",
     "Kawasan": lead.location || "",
     "Status": lead.status || "Baru",
-    "Nota Admin": lead.notes || "",
+    "Catatan / Follow Up": lead.notes || "",
     "Tarikh Diterima": formatLeadDate(lead.created_at)
   }));
 
