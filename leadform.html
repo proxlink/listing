@@ -131,18 +131,18 @@
     input, select {
       width: 100%;
       height: 62px;
-      border: 1px solid #555555;
+      border: 1px solid #d1d5db;
       border-radius: 13px;
       padding: 0 18px;
       font-family: inherit;
       font-size: 16px;
-      color: #ffffff;
-      background: #222222;
+      color: #222222;
+      background: #ffffff;
       outline: none;
       transition: all .25s ease;
     }
 
-    input::placeholder { color: #999999; }
+    input::placeholder { color: #777777; }
 
 /* CSS TELEFON */
 .phone-input {
@@ -150,9 +150,9 @@
   align-items: center;
   width: 100%;
   height: 62px;
-  border: 1px solid #555555;
+  border: 1px solid #d1d5db;
   border-radius: 13px;
-  background: #222222;
+  background: #ffffff;
   padding: 0 18px;
   overflow: hidden;
 }
@@ -176,7 +176,7 @@
   box-shadow: none;
   padding: 0;
   background: transparent;
-   color: #ffffff;
+   color: #222222;
 }
 
 .phone-input input:focus {
@@ -201,7 +201,7 @@ input:focus, select:focus {
     }
 
     select { cursor: pointer; }
-    select option { background: #222222; color: #ffffff; }
+    select option { background: #ffffff; color: #222222; }
 
     .whatsapp-btn {
       width: 100%;
@@ -262,7 +262,12 @@ input:focus, select:focus {
       label { font-size: 14px; }
       input, select { height: 58px; font-size: 15px; }
       .whatsapp-btn { font-size: 17px; min-height: 62px; }
-      .privacy { font-size: 12px; }
+      .privacy {font-size: 12px;gap: 6px;text-align: left;justify-content: center;align-items: flex-start;
+ }
+
+.privacy span {
+  text-align: left;
+}
     }
   </style>
 </head>
