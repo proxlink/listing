@@ -263,14 +263,28 @@ input:focus, select:focus {
       input, select { height: 58px; font-size: 15px; }
       .whatsapp-btn { font-size: 17px; min-height: 62px; }
       .privacy {
+  display: grid;
+  grid-template-columns: 21px auto;
+  column-gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
   font-size: 12px;
-  gap: 8px;
   text-align: center;
   justify-content: center;
   align-items: center;
 }
 
+.privacy svg {
+  width: 21px;
+  height: 21px;
+  margin-top: 0;
+  justify-self: center;
+}
+
 .privacy span {
+  min-width: 0;
   text-align: center;
 }
     }
