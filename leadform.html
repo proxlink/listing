@@ -51,7 +51,7 @@
     .form-container {
       width: 100%;
       max-width: 820px;
-      background: rgba(255,255,255,.96);
+      background: #111111;
       border-radius: 30px;
       padding: 45px 55px;
       box-shadow: 0 25px 80px rgba(0,0,0,.25);
@@ -65,30 +65,30 @@
       margin: 0 auto 18px;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      background: #fff;
-      box-shadow: 0 5px 20px rgba(0,0,0,.08);
-      color: #2563EB;
+      background: transparent;
+      box-shadow: none;
     }
 
     .property-icon img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
 }
     .form-header h1 {
       font-size: 38px;
       line-height: 1.2;
-      color: #18243a;
+      color: #ffd400;
       font-weight: 700;
     }
 
-    .form-header h1 span { display: block; color: #2563EB; }
+    .form-header h1 span { display: block; color: #ffd400; }
 
     .form-header p {
       margin-top: 16px;
       font-size: 17px;
       line-height: 1.7;
-      color: #667085;
+      color: #cccccc;
     }
 
     .divider {
@@ -103,13 +103,13 @@
       content: "";
       width: 35px;
       height: 1px;
-      background: #2563EB;
+      background: #ffd400;
     }
 
     .diamond {
       width: 10px;
       height: 10px;
-      background: #2563EB;
+      background: #ffd400;
       transform: rotate(45deg);
     }
 
@@ -122,27 +122,27 @@
       margin-bottom: 9px;
       font-size: 16px;
       font-weight: 600;
-      color: #26354d;
+      color: #ffffff;
     }
 
-    label svg { width: 24px; height: 24px; color: #2563EB; }
-    .required { color: #d92d20; }
+    label svg { width: 24px; height: 24px; color: #ffd400; }
+    .required { color: #ffffff; }
 
     input, select {
       width: 100%;
       height: 62px;
-      border: 1px solid #d0d5dd;
+      border: 1px solid #555555;
       border-radius: 13px;
       padding: 0 18px;
       font-family: inherit;
       font-size: 16px;
-      color: #18243a;
-      background: #fff;
+      color: #ffffff;
+      background: #222222;
       outline: none;
       transition: all .25s ease;
     }
 
-    input::placeholder { color: #98a2b3; }
+    input::placeholder { color: #999999; }
 
 /* CSS TELEFON */
 .phone-input {
@@ -150,9 +150,9 @@
   align-items: center;
   width: 100%;
   height: 62px;
-  border: 1px solid #d0d5dd;
+  border: 1px solid #555555;
   border-radius: 13px;
-  background: #fff;
+  background: #222222;
   padding: 0 18px;
   overflow: hidden;
 }
@@ -161,7 +161,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  color: #98a2b3;
+  color: #ffd400;
   font-size: 16px;
   margin-right: 5px;
 }
@@ -176,6 +176,7 @@
   box-shadow: none;
   padding: 0;
   background: transparent;
+   color: #ffffff;
 }
 
 .phone-input input:focus {
@@ -184,22 +185,23 @@
 }
 
 .phone-input:focus-within {
-  border-color: #2563EB;
-  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  border-color: #ffd400;
+  box-shadow: 0 0 0 3px rgba(255,212,0,.12);
 }
 /* TAMAT CSS TELEFON */
 
 input:focus, select:focus {
-  border-color: #2563EB;
-  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  border-color: #ffd400;
+  box-shadow: 0 0 0 3px rgba(255,212,0,.12);
 }
 
     input:focus, select:focus {
-      border-color: #2563EB;
-      box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+      border-color: #ffd400;
+      box-shadow: 0 0 0 3px rgba(255,212,0,.12);
     }
 
     select { cursor: pointer; }
+    select option { background: #222222; color: #ffffff; }
 
     .whatsapp-btn {
       width: 100%;
@@ -216,15 +218,15 @@ input:focus, select:focus {
       font-size: 21px;
       font-weight: 700;
       letter-spacing: .5px;
-      color: #fff;
-      background: linear-gradient(135deg,#2563EB,#1D4ED8);
-      box-shadow: 0 10px 25px rgba(37,99,235,.25);
+      color: #111111;
+      background: #ffd400;
+      box-shadow: 0 10px 25px rgba(255,212,0,.20);
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
     .whatsapp-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(37,99,235,.35);
+      box-shadow: 0 14px 30px rgba(255,212,0,.30);
     }
 
     .whatsapp-btn:active { transform: scale(.98); }
@@ -237,7 +239,7 @@ input:focus, select:focus {
       gap: 10px;
       margin-top: 28px;
       text-align: center;
-      color: #667085;
+      color: #cccccc;
       font-size: 14px;
       line-height: 1.7;
     }
@@ -246,7 +248,7 @@ input:focus, select:focus {
       width: 21px;
       height: 21px;
       flex-shrink: 0;
-      color: #2563EB;
+      color: #ffd400;
       margin-top: 2px;
     }
 
@@ -269,8 +271,8 @@ input:focus, select:focus {
   <div class="form-container">
     <div class="form-header">
       <div class="property-icon">
-  <img src="/logo-carihouse2.png"
-       alt="CariHouse.my Logo">
+  <img src="/agent-carihouse.jpg"
+       alt="Ejen CariHouse.my">
 </div>
 
       <h1>Nak Jual Beli Sewa Rumah?<br>atau<span>Rumah Yang Anda Cari Tiada dalam Senarai?</span></h1>
