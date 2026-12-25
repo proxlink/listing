@@ -154,8 +154,8 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 /* Listing card redesign: kemaskan isi tanpa mengubah saiz asal card. */
 .premium-card{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;height:390px}
 .premium-photo{height:235px;flex:0 0 235px}
-.premium-info{height:155px;box-sizing:border-box;padding:10px 16px 8px;background:#111;overflow:hidden;}
-.premium-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:0}
+.premium-info{height:155px;box-sizing:border-box;padding:0;background:#111;overflow:hidden;display:flex;flex-direction:column;}
+.premium-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:0;background:#fff;padding:10px 16px 12px;}
 .premium-title-block{min-width:0}
 .estate-name{font-size:18px;line-height:1.15;min-height:21px;font-weight:950;letter-spacing:.01em;color:#20252b;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .estate-name-empty{visibility:hidden}
@@ -163,12 +163,12 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .premium-location{display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.2;color:#64676c;min-width:0;overflow:hidden}.premium-location span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .listing-type-tag{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:0;min-width:104px;padding:8px 10px;border-radius:12px;font-size:9px;font-weight:950;letter-spacing:.035em;white-space:nowrap}
 .tag-new{background:#32cd32;color:#ffffff}.tag-subsale{background:#DC143C;color:#ffffff}.tag-sewa{background:#2b35af;color:#ffffff}.tag-tanah{background:#bb7c23;color:#ffffff}
-.premium-divider{height:1px;background:#e5e2dc;margin:7px 0 7px}
+.premium-divider{display:none;}
 .premium-price{font-size:20px;line-height:1.05;font-weight:950;color:#ffd400;letter-spacing:.01em}
 .premium-monthly{display:flex;align-items:center;gap:5px;margin-top:5px;color:#5f6267;font-size:11px;line-height:1.15;white-space:nowrap}.premium-monthly strong{font-weight:950;color:#30343a}
 .bottom-divider{margin-top:7px;margin-bottom:6px}
 .premium-specs{display:grid;grid-template-columns:1fr 1fr;align-items:center;color:#5c6065;font-size:10px;line-height:1.1;gap:0}.premium-specs>div{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}.premium-specs>div+div{border-left:1px solid #e1ded8}.premium-specs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:600px){.premium-card{height:390px}.premium-photo{height:235px;flex-basis:235px}.premium-info{height:155px;padding:10px 16px 8px}.premium-head{column-gap:10px}.estate-name{font-size:18px}.property-title{font-size:12px}.premium-location{font-size:11px}.listing-type-tag{min-width:104px;padding:8px 10px;font-size:9px}.premium-price{font-size:20px}.premium-specs{font-size:10px}}
+@media(max-width:600px){.premium-card{height:390px}.premium-photo{height:235px;flex-basis:235px}.premium-info{height:155px;padding:0}.premium-head{column-gap:10px}.estate-name{font-size:18px}.property-title{font-size:12px}.premium-location{font-size:11px}.listing-type-tag{min-width:104px;padding:8px 10px;font-size:9px}.premium-price{font-size:20px}.premium-specs{font-size:10px}}
 
 .rent-period{
   font-size:13px;
@@ -189,11 +189,16 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 
 /* Susunan harga dan spesifikasi di dalam card */
 .premium-bottom-row{
+  position:relative;
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
   gap:10px;
-  min-height:48px;
+  flex:1;
+  min-height:0;
+  padding:8px 16px;
+  margin:0;
+  background:#111;
 }
 
 .premium-price-area{
@@ -371,7 +376,30 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .premium-specs span{
   color:#fff;
 }
-               
+
+/* WARNA KAWASAN HARGA LISTING */
+.premium-price{
+  color:#ffd400;
+}
+
+.premium-monthly,
+.premium-monthly strong{
+  color:#fff;
+}
+
+.premium-specs,
+.premium-specs span{
+  color:#fff;
+}
+
+.premium-specs svg{
+  stroke:#fff;
+}
+
+.rent-period{
+  color:#fff;
+}
+  
 </style>
 </head>
 <body>
@@ -662,7 +690,7 @@ const typeClass={
      <div class="premium-title-block">
       ${estate?`<div class="estate-name">${esc(estate)}</div>`:`<div class="estate-name estate-name-empty" aria-hidden="true">&nbsp;</div>`}
       <div class="property-title">${esc(x.title||"Property")}</div>
-      ${x.location?`<div class="premium-location">📍 <span>${esc(x.location)}</span></div>`:""}
+      ${x.location?`<div class="premium-location"><span>${esc(x.location)}</span></div>`:""}
      </div>
      <div class="listing-type-tag ${typeClass}"><span>${typeLabel}</span></div>
     </div>
