@@ -816,12 +816,27 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   }
 
   .filters{
-    position:relative;
-    z-index:1;
-    margin-top:19px;
-    margin-bottom:19px;
-    gap:10px;
-  }
+  position:relative;
+  z-index:1;
+
+  width:calc(100% + 36px);
+  margin:19px -18px;
+
+  padding:5px 18px 16px;
+
+  display:flex;
+  gap:10px;
+
+  overflow-x:auto;
+  overflow-y:hidden;
+
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+
+.filters::-webkit-scrollbar{
+  display:none;
+}
 
   .filter{
     flex:0 0 105px;
