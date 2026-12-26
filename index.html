@@ -43,14 +43,17 @@ body{
   font-family:'Inter',sans-serif;
 }
 button,input{font:inherit}
-.hero{background:#f7f1e8 url('/header-carihouse.png') center center/cover no-repeat;color:#111;padding:24px 18px 65px;min-height:340px;position:relative;}
-.hero-in{max-width:1180px;margin:auto;}
+
+.hero{background:linear-gradient(90deg,rgba(0,0,0,.20),transparent 75%),url('/header-carihouse.png') center 48% / cover no-repeat;color:#fff;padding:24px 18px 65px;min-height:340px;position:relative;overflow:hidden;}
+.hero-in{max-width:1180px;margin:auto;position:relative;z-index:1;}
 .nav{display:flex;justify-content:space-between;align-items:center;}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px;color:#111;}
-.logo-my{color:#a87924;}
-.navtag{font-size:14px;color:#111;font-weight:700;}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;max-width:700px;margin:55px 0 12px;color:#111;font-weight:900;}
-.hero p{color:#805719;margin:0;font-size:17px;font-weight:700;}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px;color:#fff;}
+.logo-my{color:#FFD400;}
+.navtag{font-size:14px;color:#fff;font-weight:700;}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;max-width:700px;margin:55px 0 12px;color:#fff;font-weight:900;}
+.hero h1 span{color:#FFD400;}
+.hero p{color:#FFD400;margin:0;font-size:17px;font-weight:700;}
+
 .searchbox{max-width:1180px;margin:-43px auto 0;padding:0 18px;position:relative}
 
 .searchpanel{
@@ -752,12 +755,11 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 @media(max-width:600px){
 
   .hero{
-    min-height:290px;
-    padding:20px 18px 55px;
-    background-position:center center;
-    background-size:cover;
-  }
-
+  min-height:290px;
+  padding:20px 18px 55px;
+  background-position:center center;
+  background-size:cover;
+}
   .logo{
     font-size:17px;
   }
@@ -767,11 +769,11 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   }
 
   .hero h1{
-    font-size:29px;
-    line-height:1.08;
-    max-width:75%;
-    margin-top:42px;
-  }
+  font-size:29px;
+  line-height:1.08;
+  max-width:100%;
+  margin-top:42px;
+}
 
   .hero p{
     font-size:13px;
@@ -789,7 +791,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 <header class="hero">
  <div class="hero-in">
   <div class="nav"><div class="logo">CariHouse<span class="logo-my">.my</span></div><div class="navtag">Jual Beli Sewa</div></div>
-  <h1>Jual Beli Sewa<br>Rumah Baru & Subsale</h1>
+  <h1>Jual Beli Sewa<br><span>Rumah Baru & Subsale</span></h1>
   <p>Hartanah Sekitar Melaka</p>
  </div>
 </header>
