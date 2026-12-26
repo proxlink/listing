@@ -52,15 +52,67 @@ button,input{font:inherit}
 .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.04;max-width:700px;margin:55px 0 10px}
 .hero p{color:#ffd400;margin:0;font-size:15px}
 .searchbox{max-width:1180px;margin:-43px auto 0;padding:0 18px;position:relative}
-.searchpanel{background:#fff;border-radius:18px;padding:8px;box-shadow:0 10px 35px rgba(0,0,0,.15);display:flex;align-items:center;gap:8px}
-.searchpanel input{border:0;outline:0;flex:1;padding:13px 10px;font-size:16px;min-width:0}
+
+.searchpanel{
+  background:#fff;
+  border:3px solid #ffd400;
+  border-radius:50px;
+  padding:6px;
+  box-shadow:0 8px 25px rgba(0,0,0,.13);
+  display:flex;
+  align-items:center;
+  gap:0;
+  min-height:76px;
+}
+
+.search-home{
+  width:64px;
+  height:64px;
+  flex:0 0 64px;
+  border-radius:50%;
+  background:#ffd400;
+  color:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.search-home svg{
+  width:30px;
+  height:30px;
+  stroke:#111;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.search-divider{
+  width:1px;
+  height:34px;
+  background:#d5d5d5;
+  flex:0 0 1px;
+  margin:0 12px;
+}
+
+.searchpanel input{
+  border:0;
+  outline:0;
+  flex:1;
+  padding:13px 8px;
+  font-size:16px;
+  min-width:0;
+  background:transparent;
+  color:#111;
+}
+
 #clearSearch{
   display:none;
   flex:0 0 38px;
   width:38px;
   height:38px;
   border:0;
-  border-radius:0;
+  border-radius:50%;
   background:transparent;
   color:#555;
   font-size:25px;
@@ -70,9 +122,9 @@ button,input{font:inherit}
   align-items:center;
   justify-content:center;
   padding:0;
-  margin:0;
-  -webkit-appearance:none;
+  margin:0 5px;
   appearance:none;
+  -webkit-appearance:none;
 }
 
 .searchpanel.has-value #clearSearch{
@@ -80,8 +132,95 @@ button,input{font:inherit}
 }
 
 #clearSearch:active{
-  background:transparent;
+  background:#eee;
 }
+
+.search-button{
+  height:54px;
+  flex:0 0 auto;
+  padding:0 25px;
+  border:0;
+  border-radius:40px;
+  background:#ffd400;
+  color:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .2s ease,transform .2s ease;
+}
+
+.search-button svg{
+  width:25px;
+  height:25px;
+  stroke:#111;
+  fill:none;
+  stroke-width:2.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.search-button:hover{
+  background:#f2ca00;
+}
+
+.search-button:active{
+  transform:scale(.97);
+}
+
+@media(max-width:600px){
+  .searchpanel{
+    min-height:62px;
+    padding:5px;
+    border-radius:40px;
+  }
+
+  .search-home{
+    width:48px;
+    height:48px;
+    flex-basis:48px;
+  }
+
+  .search-home svg{
+    width:24px;
+    height:24px;
+  }
+
+  .search-divider{
+    margin:0 8px;
+    height:28px;
+  }
+
+  .searchpanel input{
+    font-size:13px;
+    padding:10px 3px;
+  }
+
+  #clearSearch{
+    flex-basis:30px;
+    width:30px;
+    height:34px;
+    font-size:23px;
+    margin:0 2px;
+  }
+
+  .search-button{
+    height:46px;
+    padding:0 14px;
+    gap:6px;
+    font-size:14px;
+  }
+
+  .search-button svg{
+    width:21px;
+    height:21px;
+  }
+}
+
 .searchicon{padding:12px 8px;font-size:18px}
 .ad-banner{max-width:1144px;margin:14px auto;padding:0 18px}
 .ad-banner a{display:block;border-radius:14px;overflow:hidden}
@@ -621,10 +760,23 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
  </div>
 </header>
 
+
 <div class="searchbox">
   <div class="searchpanel">
-    <span class="searchicon" style="font-size: 27px;">⌕</span>
 
+    <!-- IKON RUMAH -->
+    <span class="search-home">
+      <svg viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7"/>
+        <path d="M5 9v12h14V9"/>
+        <path d="M9 21v-7h6v7"/>
+      </svg>
+    </span>
+
+    <!-- DIVIDER -->
+    <span class="search-divider"></span>
+
+    <!-- RUANG CARIAN -->
     <input
       id="search"
       type="text"
@@ -632,11 +784,26 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
       autocomplete="off"
     >
 
+    <!-- BUTANG X: JANGAN BUANG -->
     <button
       type="button"
       id="clearSearch"
       aria-label="Padam carian"
     >×</button>
+
+    <!-- BUTANG CARI -->
+    <button
+      type="button"
+      id="searchButton"
+      class="search-button"
+      aria-label="Cari hartanah"
+    >
+      <svg viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+      <span>Cari</span>
+    </button>
 
   </div>
 </div>
@@ -870,6 +1037,7 @@ if(!sessionStorage.getItem("analytics_page_view")){
  trackEvent("page_view");
 }
 let listings=[],activeFilter="Available",activePriceFilter="All";
+let appliedSearch="";
 let currentPage=1;
 const itemsPerPage=15;
 let currentGallery=[],currentGalleryIndex=0;
@@ -910,7 +1078,7 @@ function updatePriceFilterOptions(){
  priceFilter.value="All";
 }
 function render(){
- const q=$("search").value.trim().toLowerCase();
+ const q=appliedSearch;
  const rows=listings.filter(x=>{
   const f =activeFilter === "All" ? true : ["New", "Subsale", "Sewa", "Tanah"].includes(activeFilter) ? (x.listing_type === activeFilter && x.status !== "Sold") : x.status === activeFilter;
   const price = x.price == null || String(x.price).trim() === ""
@@ -1035,23 +1203,32 @@ const clearSearch = $("clearSearch");
 const searchPanel = document.querySelector(".searchpanel");
 
 // Paparkan X apabila ada teks
+// Tidak jalankan carian semasa menaip
 searchInput.addEventListener("input",()=>{
   searchPanel.classList.toggle(
     "has-value",
     searchInput.value.length > 0
   );
-
-  currentPage=1;
-  render();
 });
 
-// Padam semua teks apabila X ditekan
+// Jalankan carian apabila butang CARI ditekan
+$("searchButton").addEventListener("click",()=>{
+  appliedSearch = searchInput.value.trim().toLowerCase();
+
+  currentPage = 1;
+  render();
+
+  searchInput.focus();
+});
+
+// Padam teks dan pulihkan listing asal
 clearSearch.addEventListener("click",()=>{
   searchInput.value = "";
+  appliedSearch = "";
 
   searchPanel.classList.remove("has-value");
 
-  currentPage=1;
+  currentPage = 1;
   render();
 
   searchInput.focus();
