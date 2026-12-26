@@ -755,12 +755,33 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 
 @media(max-width:600px){
 
-  .hero{
-    min-height:290px;
-    padding:20px 18px 0;
-    background-position:center center;
-    background-size:cover;
-  }
+  
+.hero{
+  min-height:290px;
+  padding:20px 18px 0;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 535px,
+      var(--soft) 535px
+    ),
+    linear-gradient(90deg,rgba(0,0,0,.20),transparent 75%),
+    url('/header-carihouse.png?v=3');
+
+  background-position:
+    center top,
+    center,
+    center 48%;
+
+  background-size:
+    100% 100%,
+    auto,
+    cover;
+
+  background-repeat:no-repeat;
+}
 
   .logo{
     font-size:17px;
@@ -792,19 +813,6 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
     margin-top:19px;
     margin-bottom:0;
   }
-
-  .filters::before{
-    content:"";
-    position:absolute;
-    z-index:-1;
-    top:-19px;
-    bottom:0;
-    left:50%;
-    width:100vw;
-    transform:translateX(-50%);
-    background:var(--soft);
-  }
-
 }
   
 </style>
