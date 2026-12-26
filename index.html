@@ -806,7 +806,7 @@ const typeClass={
 
     ${x.listing_type!=="Sewa"
       ? x.monthly_payment!=null && x.monthly_payment!==""
-        ? `<div class="premium-monthly">▣ <span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span></div>`
+        ? `<div class="premium-monthly"><span>Dari <strong>RM ${Number(x.monthly_payment).toLocaleString("en-MY")}</strong> / bulan</span></div>`
         : `<div class="premium-monthly" style="visibility:hidden">Ruang</div>`
       : ""}
   </div>
