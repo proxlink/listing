@@ -904,19 +904,10 @@ function calculateMonthlyPayment(price){
   const propertyPrice = priceNumber(price);
   if(!propertyPrice || propertyPrice <= 0) return "";
 
-  const principal = propertyPrice * 0.90;
-  const annualRate = 0.04;
-  const monthlyRate = annualRate / 12;
-  const months = 35 * 12;
-
-  const payment =
-    principal *
-    (monthlyRate * Math.pow(1 + monthlyRate, months)) /
-    (Math.pow(1 + monthlyRate, months) - 1);
+  const payment = propertyPrice / 200;
 
   return Math.round(payment).toLocaleString("en-MY");
 }
-
 function formatPriceInput(value){
   const digits = String(value ?? "").replace(/\D/g,"");
   return digits ? Number(digits).toLocaleString("en-MY") : "";
