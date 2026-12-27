@@ -1251,7 +1251,24 @@ const pf = activePriceFilter === "All" ? true :
   activePriceFilter === "500000-800000" ? (Number.isFinite(price) && price > 500000 && price < 800000) :
   activePriceFilter === "800000+" ? (Number.isFinite(price) && price >= 800000) :
   true;
-  const s=!q||[x.estate_name,x.title,x.location,x.listing_type,x.status,x.description].some(v=>String(v||"").toLowerCase().includes(q));
+  
+const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const searchPattern = q
+  ? new RegExp(
+      `(^|[^\\p{L}\\p{N}])${escapedQ}($|[^\\p{L}\\p{N}])`,
+      "u"
+    )
+  : null;
+
+const s = !q || [
+  x.estate_name,
+  x.title,
+  x.location,
+  x.listing_type,
+  x.status,
+  x.description
+].some(v => searchPattern.test(String(v || "").toLowerCase()));
+
   return f&&pf&&s
  });
  if(!rows.length){
