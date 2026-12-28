@@ -1112,7 +1112,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   max-width: 1144px;
   width: calc(100% - 36px);
   margin: 35px auto;
-  background: #fff;
+  background: #ffffd6;
   border: 1px solid #e8e8e8;
   border-radius: 18px;
   padding: 30px;
@@ -2352,11 +2352,11 @@ const recommendations = listings
   }).join("");
 
   // KLIK KAD UNTUK BUKA DETAIL HARTANAH
-  propertyList.querySelectorAll(".loan-property-card").forEach(card => {
-    card.addEventListener("click", () => {
-      openModal(card.dataset.propertyId);
-    });
+propertyList.querySelectorAll(".loan-property-card").forEach(card => {
+  card.addEventListener("click", () => {
+    goProperty(card.dataset.propertyId);
   });
+});
 
   result.style.display = "block";
 
