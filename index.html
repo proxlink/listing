@@ -745,7 +745,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 /* GAMBAR RUMAH DAN KUNCI */
 .owner-cta-image{
   position:absolute;
-  right:205px;
+  right:300px;
   top:50%;
   transform:translateY(-50%);
   width:205px;
@@ -756,9 +756,18 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 }
 
 /* SEMBUNYIKAN PADA TABLET DAN MOBILE */
+
 @media(max-width:900px){
   .owner-cta-image{
-    display:none;
+    position:relative;
+    display:block;
+    right:auto;
+    top:auto;
+    transform:none;
+    width:155px;
+    height:155px;
+    margin:5px auto;
+    align-self:center;
   }
 }
 
