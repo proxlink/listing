@@ -816,8 +816,11 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 
 @media(max-width:600px){
   .owner-cta{
+    width:calc(100% - 36px);
+    max-width:1144px;
     margin:22px auto;
-    padding:0 18px;
+    padding:0;
+    box-sizing:border-box;
   }
 
   .owner-cta-inner{
