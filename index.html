@@ -1101,6 +1101,342 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   }
 
 }
+
+
+/* ========================================
+   KALKULATOR KELAYAKAN PINJAMAN
+======================================== */
+
+.loan-calculator {
+  max-width: 1144px;
+  width: calc(100% - 36px);
+  margin: 35px auto;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 18px;
+  padding: 30px;
+  color: #111;
+}
+
+.loan-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.loan-eyebrow {
+  display: inline-block;
+  color: #a17b20;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.loan-heading h2 {
+  color: #111;
+  font-size: 26px;
+  font-weight: 900;
+  margin: 0 0 9px;
+}
+
+.loan-heading p {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.loan-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.loan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.loan-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+.loan-field input,
+.loan-field select {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  background: #fafafa;
+  color: #111;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.loan-field input:focus,
+.loan-field select:focus {
+  border-color: #d4a900;
+  background: #fff;
+}
+
+.loan-calculate-btn {
+  grid-column: 1 / -1;
+  height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: #111;
+  color: #FFD400;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.loan-calculate-btn:hover {
+  background: #292929;
+}
+
+.loan-error {
+  grid-column: 1 / -1;
+  color: #d93025;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.loan-result {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #eee;
+}
+
+.loan-result > h3 {
+  font-size: 20px;
+  font-weight: 900;
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.loan-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.loan-result-box {
+  background: #111;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.loan-result-box span {
+  display: block;
+  color: #ddd;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.loan-result-box strong {
+  display: block;
+  color: #FFD400;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.loan-result-note {
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  margin: 18px 0 28px;
+}
+
+.loan-recommendations {
+  border-top: 1px solid #e5e5e5;
+  margin-top: 28px;
+  padding-top: 25px;
+}
+
+.loan-recommendation-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.loan-recommendation-heading h3 {
+  font-size: 19px;
+  font-weight: 900;
+  margin: 0 0 6px;
+}
+
+.loan-recommendation-heading p {
+  color: #777;
+  font-size: 13px;
+  margin: 0;
+}
+
+.loan-recommendation-heading h3 {
+  font-size: 19px;
+  font-weight: 900;
+  margin: 0 0 6px;
+}
+
+.loan-recommendation-heading p {
+  color: #777;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* CADANGAN HARTANAH - HORIZONTAL */
+
+.loan-property-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.loan-property-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.loan-property-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.09);
+}
+
+.loan-property-card img {
+  display: block;
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+}
+
+.loan-property-info {
+  padding: 13px;
+  background: #fff;
+}
+
+.loan-property-estate {
+  color: #111;
+  font-size: 15px;
+  font-weight: 950;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loan-property-info h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loan-property-price {
+  display: inline-block;
+  color: #ffd400;
+  background: #111;
+  font-size: 18px;
+  font-weight: 950;
+  padding: 5px 9px;
+  border-radius: 6px;
+  margin-bottom: 7px;
+}
+
+.loan-property-installment {
+  color: #111;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .loan-calculator {
+    padding: 20px 14px;
+    margin: 25px auto;
+    border-radius: 14px;
+  }
+
+  .loan-heading h2 {
+    font-size: 21px;
+  }
+
+  .loan-heading p {
+    font-size: 12px;
+  }
+
+  .loan-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .loan-result-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .loan-result-box {
+    padding: 15px 8px;
+  }
+
+  .loan-result-box span {
+    font-size: 10px;
+  }
+
+  .loan-result-box strong {
+    font-size: 18px;
+  }
+
+  .loan-property-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .loan-property-card {
+    flex: 0 0 calc((100% - 12px) / 2);
+    scroll-snap-align: start;
+  }
+
+  .loan-property-card img {
+    height: 115px;
+  }
+
+  .loan-property-info {
+    padding: 10px;
+  }
+
+  .loan-property-info h4 {
+    font-size: 12px;
+  }
+
+  .loan-property-price {
+    font-size: 14px;
+  }
+
+  .loan-property-installment {
+    font-size: 11px;
+  }
+}
   
 </style>
 </head>
@@ -1269,6 +1605,86 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 <div id="pagination" class="pagination"></div>
 
 </main>
+
+
+<!-- KALKULATOR KELAYAKAN PINJAMAN -->
+<section class="loan-calculator" id="loanCalculator">
+
+  <div class="loan-heading">
+    <span class="loan-eyebrow">CARI RUMAH IMPIAN ANDA</span>
+    <h2>Kalkulator Kelayakan Pinjaman</h2>
+    <p>Isi maklumat kewangan untuk menyemak anggaran kelayakan pinjaman rumah anda.</p>
+  </div>
+
+  
+<div class="loan-form">
+
+  <div class="loan-field">
+    <label for="loanNet">Gaji Bersih Bulanan (RM)</label>
+    <input id="loanNet" type="text" inputmode="numeric" placeholder="Contoh: 4,200">
+  </div>
+
+  <div class="loan-field">
+    <label for="loanCommitment">Jumlah Komitmen Bulanan (RM)</label>
+    <input id="loanCommitment" type="text" inputmode="numeric" placeholder="Contoh: 1,200">
+  </div>
+
+  <div class="loan-field">
+    <label for="loanTenure">Tempoh Pinjaman (Tahun)</label>
+    <input id="loanTenure" type="number" min="1" max="35" value="35">
+  </div>
+
+  <div class="loan-field">
+    <label for="loanRate">Kadar Faedah Setahun (%)</label>
+    <input id="loanRate" type="number" min="0" max="30" step="0.01" value="4.00">
+  </div>
+
+  <button type="button" id="calculateLoan" class="loan-calculate-btn">
+    KIRA KELAYAKAN
+  </button>
+
+  <div id="loanError" class="loan-error"></div>
+
+</div>
+
+  <!-- KEPUTUSAN KALKULATOR -->
+  <div id="loanResult" class="loan-result" style="display:none;">
+
+    <h3>Keputusan Kelayakan Anda</h3>
+
+    <div class="loan-result-grid">
+
+      <div class="loan-result-box">
+        <span>Kemampuan Ansuran Bulanan</span>
+        <strong id="loanMonthlyResult">RM0</strong>
+      </div>
+
+      <div class="loan-result-box">
+        <span>Amaun Pinjaman Maksimum</span>
+        <strong id="loanMaximumResult">RM0</strong>
+      </div>
+
+    </div>
+
+    <div class="loan-result-note" id="loanSummary"></div>
+
+    <!-- CADANGAN HARTANAH AUTOMATIK -->
+    <div class="loan-recommendations">
+
+      <div class="loan-recommendation-heading">
+        <h3>Cadangan Hartanah</h3>
+        <p id="loanRecommendationInfo">
+          Hartanah berdasarkan kemampuan ansuran bulanan anda.
+        </p>
+      </div>
+
+      <div id="loanPropertyList" class="loan-property-list"></div>
+
+    </div>
+
+  </div>
+
+</section>
 
 <!-- PROMOSI JUAL / SEWA RUMAH -->
 <section class="owner-cta">
@@ -1747,6 +2163,209 @@ window.addEventListener("popstate",()=>{
 });
 $("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("fullscreenView").classList.contains("open"))closeFullscreen();else closeModal()}});
+
+
+// ========================================
+// KALKULATOR KELAYAKAN PINJAMAN RUMAH
+// ========================================
+
+// FORMAT INPUT GAJI DAN KOMITMEN
+["loanNet", "loanCommitment"].forEach(id => {
+  const input = $(id);
+
+  input.addEventListener("input", () => {
+    const value = input.value.replace(/[^0-9]/g, "");
+
+    input.value = value
+      ? Number(value).toLocaleString("en-MY")
+      : "";
+  });
+});
+
+function calculateInstallment(principal, annualRate, years) {
+  const months = years * 12;
+  const monthlyRate = annualRate / 100 / 12;
+
+  if (monthlyRate === 0) {
+    return principal / months;
+  }
+
+  const factor = Math.pow(1 + monthlyRate, months);
+
+  return principal * monthlyRate * factor / (factor - 1);
+}
+
+function calculateMaximumLoan(monthlyPayment, annualRate, years) {
+  const months = years * 12;
+  const monthlyRate = annualRate / 100 / 12;
+
+  if (monthlyRate === 0) {
+    return monthlyPayment * months;
+  }
+
+  const factor = Math.pow(1 + monthlyRate, months);
+
+  return monthlyPayment * (factor - 1) /
+    (monthlyRate * factor);
+}
+
+$("calculateLoan").addEventListener("click", () => {
+
+  const netSalary = Number(
+  $("loanNet").value.replace(/,/g, "")
+);
+
+const commitment = Number(
+  $("loanCommitment").value.replace(/,/g, "")
+);
+  const tenure = Number($("loanTenure").value);
+  const rate = Number($("loanRate").value);
+
+  const error = $("loanError");
+  const result = $("loanResult");
+
+  error.textContent = "";
+  result.style.display = "none";
+
+  // SEMAK INPUT
+  if (
+    !Number.isFinite(netSalary) ||
+    !Number.isFinite(commitment) ||
+    !Number.isFinite(tenure) ||
+    !Number.isFinite(rate) ||
+    netSalary <= 0 ||
+    commitment < 0 ||
+    tenure <= 0 ||
+    tenure > 35 ||
+    rate < 0 ||
+    rate > 30
+  ) {
+    error.textContent = "Sila masukkan semua maklumat dengan betul.";
+    return;
+  }
+
+  // DSR AUTOMATIK
+  const dsr = netSalary < 3000 ? 0.60 : 0.70;
+
+  // KEMAMPUAN ANSURAN BULANAN
+  const monthlyCapacity = (netSalary * dsr) - commitment;
+
+  if (monthlyCapacity <= 0) {
+    error.textContent =
+      "Komitmen bulanan anda melebihi atau menyamai kemampuan pinjaman.";
+    return;
+  }
+
+  // JUMLAH PINJAMAN MAKSIMUM
+  const maximumLoan = calculateMaximumLoan(
+    monthlyCapacity,
+    rate,
+    tenure
+  );
+
+  // PAPAR KEPUTUSAN
+  const formatRM = value =>
+    "RM " + Math.round(value).toLocaleString("en-MY");
+
+  $("loanMonthlyResult").textContent = formatRM(monthlyCapacity);
+  $("loanMaximumResult").textContent = formatRM(maximumLoan);
+
+  $("loanSummary").textContent =
+  "*Segala keputusan yang dipaparkan adalah anggaran sahaja dan tertakluk kepada penilaian serta kelulusan pihak bank.";
+
+  // CARI HARTANAH YANG LAYAK
+const recommendations = listings
+  .filter(x => {
+    const price = Number(
+      String(x.price ?? "").replace(/[^0-9.-]/g, "")
+    );
+
+    const monthlyPayment = Number(
+      String(x.monthly_payment ?? "").replace(/[^0-9.-]/g, "")
+    );
+
+    return (
+      x.status === "Available" &&
+      ["New", "Subsale"].includes(x.listing_type) &&
+      Number.isFinite(price) &&
+      price > 0 &&
+      Number.isFinite(monthlyPayment) &&
+      monthlyPayment > 0
+    );
+  })
+  .map(x => ({
+    ...x,
+    monthlyPayment: Number(
+      String(x.monthly_payment).replace(/[^0-9.-]/g, "")
+    )
+  }))
+  .filter(x => x.monthlyPayment <= monthlyCapacity)
+  .sort((a, b) =>
+    a.monthlyPayment - b.monthlyPayment
+  )
+  .slice(0, 6);
+
+  // PAPAR CADANGAN
+  const propertyList = $("loanPropertyList");
+
+  $("loanRecommendationInfo").textContent =
+    recommendations.length
+      ? `${recommendations.length} hartanah ditemui berdasarkan kemampuan ansuran anda.`
+      : "Tiada hartanah Available yang menepati kemampuan ansuran anda buat masa ini.";
+
+  propertyList.innerHTML = recommendations.map(x => {
+    const image = imgs(x)[0];
+    const estate = String(
+  x.estate_name || x.project_name || x.taman_name || ""
+).trim();
+
+    return `
+      <article class="loan-property-card"
+        data-property-id="${esc(x.id)}">
+
+        ${image
+          ? `<img src="${esc(image)}" alt="${esc(x.title || "Hartanah")}" loading="lazy">`
+          : `<div style="height:155px;display:grid;place-items:center;background:#f1f1f1;font-size:35px;">🏠</div>`
+        }
+
+        <div class="loan-property-info">
+
+  ${estate
+    ? `<div class="loan-property-estate">${esc(estate)}</div>`
+    : ""
+  }
+
+  <h4>${esc(x.title || "Hartanah")}</h4>
+
+  <div class="loan-property-price">
+    ${money(x.price)}
+  </div>
+
+  <div class="loan-property-installment">
+    Anggaran RM ${x.monthlyPayment.toLocaleString("en-MY")} / bulan
+  </div>
+</div>
+
+      </article>
+    `;
+  }).join("");
+
+  // KLIK KAD UNTUK BUKA DETAIL HARTANAH
+  propertyList.querySelectorAll(".loan-property-card").forEach(card => {
+    card.addEventListener("click", () => {
+      openModal(card.dataset.propertyId);
+    });
+  });
+
+  result.style.display = "block";
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+});
+
 load();
 </script>
 </body>
