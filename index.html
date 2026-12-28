@@ -642,6 +642,154 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   text-overflow:clip;
 }
 
+
+/* PROMOSI JUAL / SEWA RUMAH */
+.owner-cta{
+  max-width:1144px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.owner-cta-inner{
+  position:relative;
+  overflow:hidden;
+  background:#111;
+  border-radius:18px;
+  padding:35px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  border:1px solid #333;
+}
+
+.owner-cta-inner::before{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  right:15%;
+  top:-120px;
+  border-radius:50%;
+  background:#FFD400;
+  opacity:.08;
+  filter:blur(35px);
+}
+
+.owner-cta-content{
+  position:relative;
+  z-index:1;
+}
+
+.owner-cta-label{
+  color:#FFD400;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  margin-bottom:12px;
+}
+
+.owner-cta-title{
+  color:#fff;
+  font-size:27px;
+  line-height:1.2;
+  font-weight:900;
+  margin:0 0 10px;
+}
+
+.owner-cta-title span{
+  color:#FFD400;
+}
+
+.owner-cta-desc{
+  color:#bbb;
+  font-size:13px;
+  line-height:1.7;
+  max-width:550px;
+  margin:0;
+}
+
+.owner-cta-button{
+  position:relative;
+  z-index:1;
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:15px 22px;
+  border-radius:10px;
+  background:#FFD400;
+  color:#111;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:900;
+  transition:.2s ease;
+}
+
+.owner-cta-button:hover{
+  background:#fff;
+  transform:translateY(-2px);
+}
+
+.owner-cta-button svg{
+  width:19px;
+  height:19px;
+  stroke:#111;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* GAMBAR RUMAH DAN KUNCI */
+.owner-cta-image{
+  position:absolute;
+  right:205px;
+  top:50%;
+  transform:translateY(-50%);
+  width:205px;
+  height:205px;
+  object-fit:contain;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* SEMBUNYIKAN PADA TABLET DAN MOBILE */
+@media(max-width:900px){
+  .owner-cta-image{
+    display:none;
+  }
+}
+
+@media(max-width:600px){
+  .owner-cta{
+    margin:22px auto;
+    padding:0 18px;
+  }
+
+  .owner-cta-inner{
+    padding:25px 22px;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+    border-radius:15px;
+  }
+
+  .owner-cta-title{
+    font-size:23px;
+  }
+
+  .owner-cta-desc{
+    font-size:12px;
+  }
+
+  .owner-cta-button{
+    width:100%;
+    padding:14px;
+  }
+}
+
 /* PROFIL EJEN */
 .agent-section{background:#f7f6f2;padding:30px 18px}
 .agent-inner{max-width:1144px;margin:auto;display:grid;grid-template-columns:260px 1fr;gap:35px;align-items:center}
@@ -1068,7 +1216,54 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 </div>
 
 <div id="pagination" class="pagination"></div>
+
 </main>
+
+<!-- PROMOSI JUAL / SEWA RUMAH -->
+<section class="owner-cta">
+  <div class="owner-cta-inner">
+
+    <div class="owner-cta-content">
+      <div class="owner-cta-label">
+        KHIDMAT PEMILIK HARTANAH
+      </div>
+
+      <h2 class="owner-cta-title">
+        NAK JUAL / SEWA RUMAH?
+        <br>
+        <span>Kami Bantu Pasarkan.</span>
+      </h2>
+
+      <p class="owner-cta-desc">
+        Ada rumah untuk dijual atau disewakan?
+        Serahkan kepada kami untuk membantu
+        memasarkan hartanah anda kepada bakal
+        pembeli dan penyewa.
+      </p>
+    </div>
+
+    <!-- GAMBAR RUMAH DAN KUNCI -->
+    <img
+      src="/rumah-kunci.png"
+      alt="Rumah dan anak kunci"
+      class="owner-cta-image"
+    >
+
+    <a href="/leadform" class="owner-cta-button">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+        8.5 8.5 0 0 1-7.6 4.7
+        8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+        a8.4 8.4 0 0 1-.9-3.8
+        8.5 8.5 0 0 1 4.7-7.6
+        8.4 8.4 0 0 1 3.8-.9h.5
+        a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+      Hubungi Kami
+    </a>
+
+  </div>
+</section>
 
 <div class="section-divider"></div>
 
