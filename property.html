@@ -81,15 +81,22 @@ button{font:inherit}
   margin-top:4px;
 }
 
-/* SOLD - SHARE BUTTON DI TENGAH */
+/* SOLD - PANEL ATAS, SHARE BUTTON DI BAWAH */
 .action-buttons.is-sold {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-buttons.is-sold .sold-message {
+  width: 100%;
+  margin-top: 0;
 }
 
 .action-buttons.is-sold .share {
   width: 100%;
-  max-width: 420px;
+  max-width: none;
 }
 
 .thumbs{display:flex;gap:8px;overflow:auto;padding:10px}.thumb{width:78px;height:60px;object-fit:cover;border-radius:8px;opacity:.6;cursor:pointer;border:2px solid transparent}.thumb.selected{opacity:1;border-color:#fff}
