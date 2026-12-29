@@ -16,7 +16,82 @@
 body{margin:0;font-family:'Inter',sans-serif;background:var(--soft);color:var(--ink)}
 button{font:inherit}
 .property-page{max-width:900px;margin:25px auto 45px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.045)}
-.gallery{background:#111}.mainimg{width:100%;height:500px;object-fit:contain;display:block;cursor:zoom-in;touch-action:pan-y}
+.gallery{
+  background:#111;
+  position:relative;
+  overflow:hidden;
+}
+
+.mainimg{
+  width:100%;
+  height:500px;
+  object-fit:contain;
+  display:block;
+  cursor:zoom-in;
+  touch-action:pan-y;
+}
+
+/* WATERMARK SOLD - SERONG */
+.sold-watermark{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(-18deg);
+  z-index:5;
+  pointer-events:none;
+  padding:12px 55px;
+  border:7px solid rgba(190,25,35,.88);
+  color:rgba(190,25,35,.92);
+  font-size:clamp(48px,10vw,100px);
+  font-weight:950;
+  letter-spacing:5px;
+  line-height:1;
+  white-space:nowrap;
+  text-shadow:0 2px 5px rgba(0,0,0,.15);
+  opacity:.88;
+}
+
+@media(max-width:600px){
+  .sold-watermark{
+    padding:10px 35px;
+    border-width:5px;
+    font-size:52px;
+    letter-spacing:3px;
+  }
+}
+
+/* PANEL SOLD */
+.sold-message{
+  margin-top:20px;
+  padding:17px 15px;
+  border-radius:12px;
+  background:#FCEBEC;
+  color:#A71920;
+  text-align:center;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.5;
+}
+
+.sold-message span{
+  display:block;
+  font-size:12px;
+  font-weight:500;
+  color:#7F1D1D;
+  margin-top:4px;
+}
+
+/* SOLD - SHARE BUTTON DI TENGAH */
+.action-buttons.is-sold {
+  display: flex;
+  justify-content: center;
+}
+
+.action-buttons.is-sold .share {
+  width: 100%;
+  max-width: 420px;
+}
+
 .thumbs{display:flex;gap:8px;overflow:auto;padding:10px}.thumb{width:78px;height:60px;object-fit:cover;border-radius:8px;opacity:.6;cursor:pointer;border:2px solid transparent}.thumb.selected{opacity:1;border-color:#fff}
 .detail{padding:23px}
 
@@ -249,6 +324,9 @@ function renderProperty(){
  $("propertyRoot").className="property-page";
  $("propertyRoot").innerHTML=`<div class="gallery">
  ${first?`<img id="mainimg" class="mainimg" src="${esc(first)}" alt="${esc(x.title)}">`:`<div class="mainimg" style="display:grid;place-items:center;color:white;font-size:70px">🏠</div>`}
+
+ ${x.status==="Sold"?`<div class="sold-watermark">SOLD</div>`:""}
+
  ${im.length>1?`<div class="thumbs">${im.map((u,i)=>`<img class="thumb ${i?"":"selected"}" src="${esc(u)}" onclick="changeImgIndex(${i})" alt="${esc(x.title)}">`).join("")}</div>`:""}</div>
  <div class="detail">
 <span class="detailtag ${typeInfo.className}">${esc(typeInfo.label)}</span>
@@ -267,26 +345,33 @@ ${x.estate_name?`<h2 class="estate-name">${esc(x.estate_name)}</h2>`:""}
 
   ${x.land_area?`<div class="spec"><b>${esc(x.land_area)}</b><span>Land Area</span></div>`:""}</div>
  ${x.description?`<h3>Maklumat Hartanah</h3><div class="desc">${esc(x.description)}</div>`:""}
- <div class="action-buttons">
+ <div class="action-buttons ${x.status==="Sold"?"is-sold":""}">
 
-  ${x.whatsapp&&x.status!=="Sold"?`
-  <a class="wa"
-     target="_blank"
-     rel="noopener"
-     onclick="trackEvent('whatsapp_click','${esc(x.id)}')"
-     href="https://wa.me/${"6"+String(x.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent("Hi, saya berminat dengan property :\n\n" +(x.estate_name ? x.estate_name + " - " : "") +x.title +(x.location ? " - " + x.location : "") +"\n\n"+"Link: "+location.href)}">
+  ${x.status==="Sold"?`
+    <div class="sold-message">
+      ✓ Hartanah ini telah berjaya dijual
+      <span>Unit ini tidak lagi tersedia untuk jualan atau sewaan.</span>
+    </div>
+  `:`
+    ${x.whatsapp?`
+      <a class="wa"
+         target="_blank"
+         rel="noopener"
+         onclick="trackEvent('whatsapp_click','${esc(x.id)}')"
+         href="https://wa.me/${"6"+String(x.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent("Hi, saya berminat dengan property :\n\n" +(x.estate_name ? x.estate_name + " - " : "") +x.title +(x.location ? " - " + x.location : "") +"\n\n"+"Link: "+location.href)}">
 
-    <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 24 24"
-     width="20"
-     height="20"
-     fill="currentColor">
-  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
-</svg>
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             width="20"
+             height="20"
+             fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
+        </svg>
 
-    WhatsApp
-  </a>
-  `:""}
+        WhatsApp
+      </a>
+    `:""}
+  `}
 
   <button class="share" type="button"
           onclick="shareListing('${esc(x.title)}')">
