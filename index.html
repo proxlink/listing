@@ -1876,6 +1876,141 @@ let listings=[],activeFilter="Available",activePriceFilter="All";
 let appliedSearch="";
 let currentPage=1;
 const itemsPerPage=15;
+// ========================================
+// SIMPAN & PULIHKAN KEDUDUKAN LISTING
+// ========================================
+
+const LISTING_STATE_KEY = "carihouseListingReturnState";
+
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function saveListingReturnState(){
+
+  const searchInput = $("search");
+
+  sessionStorage.setItem(LISTING_STATE_KEY, JSON.stringify({
+    scrollY: window.scrollY,
+    currentPage: currentPage,
+    activeFilter: activeFilter,
+    activePriceFilter: activePriceFilter,
+    appliedSearch: appliedSearch,
+    searchValue: searchInput ? searchInput.value : ""
+  }));
+
+}
+
+function applyListingReturnState(saved){
+
+  if(!saved) return;
+
+  activeFilter = saved.activeFilter || "Available";
+
+  currentPage = Math.max(
+    1,
+    Number(saved.currentPage) || 1
+  );
+
+  appliedSearch = saved.appliedSearch || "";
+
+  const searchInput = $("search");
+
+  if(searchInput){
+    searchInput.value = saved.searchValue || "";
+  }
+
+  const searchPanel = document.querySelector(".searchpanel");
+
+  if(searchPanel && searchInput){
+    searchPanel.classList.toggle(
+      "has-value",
+      searchInput.value.length > 0
+    );
+  }
+
+  // Pulihkan kategori aktif
+  document.querySelectorAll(".filter").forEach(button => {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.filter === activeFilter
+    );
+
+  });
+
+  // Pulihkan pilihan harga
+  updatePriceFilterOptions();
+
+  const priceFilter = $("priceFilter");
+
+  const savedPrice = String(
+    saved.activePriceFilter || "All"
+  );
+
+  const priceOptionExists = Array.from(
+    priceFilter.options
+  ).some(option => option.value === savedPrice);
+
+  if(priceOptionExists){
+
+    activePriceFilter = savedPrice;
+    priceFilter.value = savedPrice;
+
+  }
+
+}
+
+function restoreListingScroll(saved){
+
+  if(!saved) return;
+
+  requestAnimationFrame(() => {
+
+    requestAnimationFrame(() => {
+
+      window.scrollTo({
+        top: Math.max(0, Number(saved.scrollY) || 0),
+        left: 0,
+        behavior: "auto"
+      });
+
+      sessionStorage.removeItem(LISTING_STATE_KEY);
+
+    });
+
+  });
+
+}
+
+// Pulihkan skrol jika browser menggunakan BFCache
+window.addEventListener("pageshow", event => {
+
+  if(!event.persisted) return;
+
+  const savedState = sessionStorage.getItem(LISTING_STATE_KEY);
+
+  if(!savedState) return;
+
+  try{
+
+    const saved = JSON.parse(savedState);
+
+    window.scrollTo({
+      top: Math.max(0, Number(saved.scrollY) || 0),
+      left: 0,
+      behavior: "auto"
+    });
+
+    sessionStorage.removeItem(LISTING_STATE_KEY);
+
+  }catch(error){
+
+    sessionStorage.removeItem(LISTING_STATE_KEY);
+
+  }
+
+});
 let currentGallery=[],currentGalleryIndex=0;
 let swipeStartX=0;
 const $=id=>document.getElementById(id);
@@ -1884,53 +2019,118 @@ function money(v){return v==null||v===""?"Harga atas permintaan":"RM "+Number(v)
 function imgs(x){return Array.isArray(x.images)?x.images:[]}
 
 async function load(){
- const {data,error}=await sb.from("properties").select("*").order("created_at",{ascending:false});
 
- if(error){
-  $("grid").innerHTML=`<div class="empty">Tidak dapat memuatkan listing.<br>${esc(error.message)}</div>`;
-  return;
- }
+  const navigationEntry = performance.getEntriesByType("navigation")[0];
 
- listings=data||[];
- render();
+  const isBackNavigation =
+    navigationEntry && navigationEntry.type === "back_forward";
 
- // ========================================
-// PEMULIHAN KALKULATOR KETIKA BROWSER BACK
-// ========================================
+  let savedListingState = null;
 
-const navigationEntry = performance.getEntriesByType("navigation")[0];
+  // Ambil keadaan listing jika pengguna kembali menggunakan Back
+  if(isBackNavigation){
 
-const isBackNavigation =
-  navigationEntry && navigationEntry.type === "back_forward";
+    const savedState = sessionStorage.getItem(LISTING_STATE_KEY);
 
-// Jika refresh atau buka halaman secara biasa,
-// padamkan kiraan terdahulu.
-if (!isBackNavigation) {
-  sessionStorage.removeItem("carihouseLoanCalc");
-}
+    if(savedState){
 
-// Pulihkan hanya apabila pengguna kembali menggunakan Back.
-if (isBackNavigation) {
+      try{
 
-  const savedLoan = sessionStorage.getItem("carihouseLoanCalc");
+        savedListingState = JSON.parse(savedState);
 
-  if (savedLoan) {
-    try {
-      const loan = JSON.parse(savedLoan);
+      }catch(error){
 
-      $("loanNet").value = loan.netSalary;
-      $("loanCommitment").value = loan.commitment;
-      $("loanTenure").value = loan.tenure;
-      $("loanRate").value = loan.rate;
+        sessionStorage.removeItem(LISTING_STATE_KEY);
 
-      $("calculateLoan").click();
+      }
 
-    } catch (error) {
-      console.error("Gagal memulihkan kalkulator:", error);
-      sessionStorage.removeItem("carihouseLoanCalc");
     }
+
+  }else{
+
+    sessionStorage.removeItem(LISTING_STATE_KEY);
+
   }
-}
+
+  const {data,error} = await sb
+    .from("properties")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+
+    $("grid").innerHTML = `
+      <div class="empty">
+        Tidak dapat memuatkan listing.<br>
+        ${esc(error.message)}
+      </div>
+    `;
+
+    return;
+
+  }
+
+  listings = data || [];
+
+  // ========================================
+  // PULIHKAN KEADAAN LISTING SEBELUM RENDER
+  // ========================================
+
+  if(savedListingState){
+
+    applyListingReturnState(savedListingState);
+
+  }
+
+  // Paparkan listing berdasarkan keadaan yang dipulihkan
+  render();
+
+  // Pulihkan kedudukan skrol selepas listing siap dipaparkan
+  if(savedListingState){
+
+    restoreListingScroll(savedListingState);
+
+  }
+
+  // ========================================
+  // PEMULIHAN KALKULATOR KETIKA BROWSER BACK
+  // ========================================
+
+  if(!isBackNavigation){
+
+    sessionStorage.removeItem("carihouseLoanCalc");
+
+  }
+
+  if(isBackNavigation){
+
+    const savedLoan = sessionStorage.getItem("carihouseLoanCalc");
+
+    if(savedLoan){
+
+      try{
+
+        const loan = JSON.parse(savedLoan);
+
+        $("loanNet").value = loan.netSalary;
+        $("loanCommitment").value = loan.commitment;
+        $("loanTenure").value = loan.tenure;
+        $("loanRate").value = loan.rate;
+
+        $("calculateLoan").click();
+
+      }catch(error){
+
+        console.error("Gagal memulihkan kalkulator:", error);
+
+        sessionStorage.removeItem("carihouseLoanCalc");
+
+      }
+
+    }
+
+  }
+
 }
 function updatePriceFilterOptions(){
  const priceFilter=$("priceFilter");
@@ -2108,7 +2308,14 @@ window.changePage=(page)=>{
 };
 
 window.goProperty=(id)=>{
- window.location.href=`property.html?id=${encodeURIComponent(String(id))}`;
+
+  // Simpan kedudukan dan keadaan listing sebelum keluar
+  saveListingReturnState();
+
+  // Buka halaman hartanah seperti biasa
+  window.location.href =
+    `property.html?id=${encodeURIComponent(String(id))}`;
+
 };
 const searchInput = $("search");
 const clearSearch = $("clearSearch");
