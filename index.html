@@ -1884,6 +1884,9 @@ let modalSavedScrollY = 0;
 let modalScrollLocked = false;
 let modalBodyStyle = null;
 
+// MATIKAN AUTO SCROLL RESTORATION BROWSER
+history.scrollRestoration = "manual";
+
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function money(v){return v==null||v===""?"Harga atas permintaan":"RM "+Number(v).toLocaleString("en-MY")}
@@ -2262,10 +2265,13 @@ $("fullscreenView").addEventListener("touchend",e=>{
 });
 $("fullscreenView").addEventListener("click",e=>{if(e.target===$("fullscreenView"))closeFullscreen(e)});
 window.shareListing=async(e,title)=>{e.preventDefault();try{const id=window.currentPropertyId;if(!id)return;trackEvent("share_property",id);const url=new URL(location.href);url.search="";url.hash="property-"+id;if(navigator.share)await navigator.share({title,text:"Property: "+title,url:url.toString()});else{await navigator.clipboard.writeText(url.toString());alert("Link property disalin.")}}catch(_){}};
-window.closeModal=()=>{
+window.closeModal=(fromPopstate=false)=>{
 
   $("fullscreenView").classList.remove("open");
   $("modal").classList.remove("open");
+
+  // SIMPAN KEDUDUKAN SCROLL YANG PERLU DIPULIHKAN
+  const restoreY = modalSavedScrollY;
 
   // PULIHKAN STYLE BODY ASAL
   if (modalScrollLocked && modalBodyStyle) {
@@ -2279,20 +2285,44 @@ window.closeModal=()=>{
 
     document.documentElement.style.overflow = "";
 
-    // PULIHKAN KEDUDUKAN SCROLL ASAL
-    window.scrollTo(0, modalSavedScrollY);
-
     modalScrollLocked = false;
     modalBodyStyle = null;
   }
 
   window.currentPropertyId = null;
 
-  history.replaceState(
-    {},
-    "",
-    location.pathname + location.search
-  );
+  // PULIHKAN SCROLL SELEPAS BROWSER SELESAI KEMAS KINI LAYOUT
+  requestAnimationFrame(() => {
+
+    window.scrollTo({
+      top: restoreY,
+      left: 0,
+      behavior: "instant"
+    });
+
+    requestAnimationFrame(() => {
+
+      window.scrollTo({
+        top: restoreY,
+        left: 0,
+        behavior: "instant"
+      });
+
+    });
+
+  });
+
+  // KEMAS KINI URL JIKA MODAL DITUTUP SECARA MANUAL
+  if (!fromPopstate) {
+
+    history.replaceState(
+      {},
+      "",
+      location.pathname + location.search
+    );
+
+  }
+
 };
 window.addEventListener("popstate",()=>{
 
@@ -2308,8 +2338,8 @@ window.addEventListener("popstate",()=>{
 
   // JIKA URL TIADA HASH, TUTUP MODAL
   if($("modal").classList.contains("open")){
-    closeModal();
-  }
+  closeModal(true);
+}
 
 });
 $("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
