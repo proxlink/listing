@@ -2037,7 +2037,7 @@ const typeClass={
   Sewa:"tag-sewa",
   Tanah:"tag-tanah"
 }[x.listing_type] || "tag-subsale";
-  return `<article class="card premium-card" onclick="goProperty('${esc(x.id)}')">
+  return `<article class="card premium-card" onclick="openModal('${esc(x.id)}')">
    <div class="photo premium-photo">${first?`<img src="${esc(first)}" alt="${esc(x.title)}" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;font-size:55px">🏠</div>`}
    <span class="${cls}">${esc(x.status||"")}</span>
    ${x.remark?`<span class="remark-badge">${esc(x.remark)}</span>`:""}
