@@ -1211,6 +1211,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   color: #d93025;
   font-size: 13px;
   font-weight: 600;
+  text-align: center;
 }
 
 .loan-result {
@@ -1408,18 +1409,17 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   }
 
   .loan-property-list {
-    display: flex;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    overflow: visible;
     padding-bottom: 10px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
+}
 
-  .loan-property-card {
-    flex: 0 0 calc((100% - 12px) / 2);
-    scroll-snap-align: start;
-  }
+.loan-property-card {
+    min-width: 0;
+    width: 100%;
+}
 
   .loan-property-card img {
     height: 115px;
@@ -1659,12 +1659,12 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
     <div class="loan-result-grid">
 
       <div class="loan-result-box">
-        <span>Kemampuan Ansuran Bulanan</span>
+        <span>Ansuran Bulanan</span>
         <strong id="loanMonthlyResult">RM0</strong>
       </div>
 
       <div class="loan-result-box">
-        <span>Amaun Pinjaman Maksimum</span>
+        <span>Pinjaman Maksimum</span>
         <strong id="loanMaximumResult">RM0</strong>
       </div>
 
@@ -1678,11 +1678,12 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
       <div class="loan-recommendation-heading">
         <h3>Cadangan Hartanah</h3>
         <p id="loanRecommendationInfo">
-          Hartanah berdasarkan kemampuan ansuran bulanan anda.
+          Hartanah berdasarkan ansuran bulanan anda.
         </p>
       </div>
 
       <div id="loanPropertyList" class="loan-property-list"></div>
+      <div id="loanPropertyPagination" class="pagination"></div>
 
     </div>
 
@@ -1872,8 +1873,34 @@ function imgs(x){return Array.isArray(x.images)?x.images:[]}
 
 async function load(){
  const {data,error}=await sb.from("properties").select("*").order("created_at",{ascending:false});
- if(error){$("grid").innerHTML=`<div class="empty">Tidak dapat memuatkan listing.<br>${esc(error.message)}</div>`;return}
- listings=data||[];render();
+
+ if(error){
+  $("grid").innerHTML=`<div class="empty">Tidak dapat memuatkan listing.<br>${esc(error.message)}</div>`;
+  return;
+ }
+
+ listings=data||[];
+ render();
+
+ // PULIHKAN KIRAAN KALKULATOR JIKA ADA
+ const savedLoan = sessionStorage.getItem("carihouseLoanCalc");
+
+ if(savedLoan){
+  try{
+   const loan = JSON.parse(savedLoan);
+
+   $("loanNet").value = loan.netSalary;
+   $("loanCommitment").value = loan.commitment;
+   $("loanTenure").value = loan.tenure;
+   $("loanRate").value = loan.rate;
+
+   // KIRA SEMULA DAN PAPARKAN CADANGAN
+   $("calculateLoan").click();
+
+  }catch(error){
+   console.error("Gagal memulihkan kiraan kalkulator:", error);
+  }
+ }
 }
 function updatePriceFilterOptions(){
  const priceFilter=$("priceFilter");
@@ -2260,6 +2287,14 @@ const commitment = Number(
     return;
   }
 
+  // SIMPAN INPUT KALKULATOR
+sessionStorage.setItem("carihouseLoanCalc", JSON.stringify({
+  netSalary: $("loanNet").value,
+  commitment: $("loanCommitment").value,
+  tenure: $("loanTenure").value,
+  rate: $("loanRate").value
+}));
+
   // JUMLAH PINJAMAN MAKSIMUM
   const maximumLoan = calculateMaximumLoan(
     monthlyCapacity,
@@ -2303,63 +2338,131 @@ const recommendations = listings
       String(x.monthly_payment).replace(/[^0-9.-]/g, "")
     )
   }))
-  .filter(x => x.monthlyPayment <= monthlyCapacity)
+    .filter(x => x.monthlyPayment <= monthlyCapacity)
   .sort((a, b) =>
     a.monthlyPayment - b.monthlyPayment
-  )
-  .slice(0, 6);
+  );
 
-  // PAPAR CADANGAN
+    // PAPAR CADANGAN + PAGINATION
   const propertyList = $("loanPropertyList");
+  const pagination = $("loanPropertyPagination");
+
+  const itemsPerPage = 6;
+  let recommendationPage = 1;
 
   $("loanRecommendationInfo").textContent =
     recommendations.length
-      ? `${recommendations.length} hartanah ditemui berdasarkan kemampuan ansuran anda.`
+      ? `${recommendations.length} hartanah ditemui berdasarkan ansuran bulanan anda.`
       : "Tiada hartanah Available yang menepati kemampuan ansuran anda buat masa ini.";
 
-  propertyList.innerHTML = recommendations.map(x => {
-    const image = imgs(x)[0];
-    const estate = String(
-  x.estate_name || x.project_name || x.taman_name || ""
-).trim();
+  function renderLoanRecommendations(page) {
 
-    return `
-      <article class="loan-property-card"
-        data-property-id="${esc(x.id)}">
+    recommendationPage = page;
 
-        ${image
-          ? `<img src="${esc(image)}" alt="${esc(x.title || "Hartanah")}" loading="lazy">`
-          : `<div style="height:155px;display:grid;place-items:center;background:#f1f1f1;font-size:35px;">🏠</div>`
+    const totalPages = Math.ceil(
+      recommendations.length / itemsPerPage
+    );
+
+    const startIndex = (page - 1) * itemsPerPage;
+
+    const pageRecommendations = recommendations.slice(
+      startIndex,
+      startIndex + itemsPerPage
+    );
+
+    propertyList.innerHTML = pageRecommendations.map(x => {
+
+      const image = imgs(x)[0];
+
+      const estate = String(
+        x.estate_name || x.project_name || x.taman_name || ""
+      ).trim();
+
+      return `
+        <article class="loan-property-card"
+          data-property-id="${esc(x.id)}">
+
+          ${image
+            ? `<img src="${esc(image)}" alt="${esc(x.title || "Hartanah")}" loading="lazy">`
+            : `<div style="height:155px;display:grid;place-items:center;background:#f1f1f1;font-size:35px;">🏠</div>`
+          }
+
+          <div class="loan-property-info">
+
+            ${estate
+              ? `<div class="loan-property-estate">${esc(estate)}</div>`
+              : ""
+            }
+
+            <h4>${esc(x.title || "Hartanah")}</h4>
+
+            <div class="loan-property-price">
+              ${money(x.price)}
+            </div>
+
+            <div class="loan-property-installment">
+              Anggaran RM ${x.monthlyPayment.toLocaleString("en-MY")} / bulan
+            </div>
+
+          </div>
+
+        </article>
+      `;
+
+    }).join("");
+
+    // KLIK KAD UNTUK BUKA DETAIL HARTANAH
+    propertyList.querySelectorAll(".loan-property-card").forEach(card => {
+      card.addEventListener("click", () => {
+        goProperty(card.dataset.propertyId);
+      });
+    });
+
+    // PAGINATION
+    pagination.innerHTML = "";
+
+    if (totalPages > 1) {
+
+      const prevButton = document.createElement("button");
+      prevButton.textContent = "‹";
+      prevButton.disabled = page === 1;
+
+      prevButton.addEventListener("click", () => {
+        renderLoanRecommendations(recommendationPage - 1);
+      });
+
+      pagination.appendChild(prevButton);
+
+      for (let i = 1; i <= totalPages; i++) {
+
+        const button = document.createElement("button");
+
+        button.textContent = i;
+
+        if (i === page) {
+          button.classList.add("active");
         }
 
-        <div class="loan-property-info">
+        button.addEventListener("click", () => {
+          renderLoanRecommendations(i);
+        });
 
-  ${estate
-    ? `<div class="loan-property-estate">${esc(estate)}</div>`
-    : ""
+        pagination.appendChild(button);
+      }
+
+      const nextButton = document.createElement("button");
+      nextButton.textContent = "›";
+      nextButton.disabled = page === totalPages;
+
+      nextButton.addEventListener("click", () => {
+        renderLoanRecommendations(recommendationPage + 1);
+      });
+
+      pagination.appendChild(nextButton);
+    }
   }
 
-  <h4>${esc(x.title || "Hartanah")}</h4>
-
-  <div class="loan-property-price">
-    ${money(x.price)}
-  </div>
-
-  <div class="loan-property-installment">
-    Anggaran RM ${x.monthlyPayment.toLocaleString("en-MY")} / bulan
-  </div>
-</div>
-
-      </article>
-    `;
-  }).join("");
-
-  // KLIK KAD UNTUK BUKA DETAIL HARTANAH
-propertyList.querySelectorAll(".loan-property-card").forEach(card => {
-  card.addEventListener("click", () => {
-    goProperty(card.dataset.propertyId);
-  });
-});
+  renderLoanRecommendations(1);
 
   result.style.display = "block";
 
