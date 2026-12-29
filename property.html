@@ -108,9 +108,80 @@ button{font:inherit}
   font-weight:900;
   margin:25px 0 12px;
 }
-.wa{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;padding:15px;border-radius:12px;font-weight:900;margin-top:20px}
-.share{display:block;width:100%;text-align:center;border:1px solid #111;background:#111;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;margin-top:9px;cursor:pointer}
-.sell-rent:hover{background:#967238;
+/* BUTTON ACTION - MINIMAL PREMIUM */
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.action-buttons .wa,
+.action-buttons .share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 10px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,.12);
+  transition: all .25s ease;
+}
+
+/* WHATSAPP */
+.action-buttons .wa {
+  background: linear-gradient(135deg, #00a83b, #008b32);
+  color: #fff;
+  border: 2px solid #c69a38;
+}
+
+/* SHARE PROPERTY */
+.action-buttons .share {
+  background: linear-gradient(135deg, #222, #080808);
+  color: #fff;
+  border: 2px solid #c69a38;
+  margin-top: 0;
+}
+
+/* HOVER */
+.action-buttons .wa:hover,
+.action-buttons .share:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,.18);
+}
+
+.action-buttons svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+  .action-buttons {
+    gap: 8px;
+  }
+
+  .action-buttons .wa,
+  .action-buttons .share {
+    min-height: 52px;
+    padding: 10px 5px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .action-buttons svg {
+    width: 17px;
+    height: 17px;
+  }
 }
 .loading,.empty{max-width:900px;margin:60px auto;padding:30px;text-align:center;color:#777}.empty{color:#b91c1c}
 .fullscreen-view{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;touch-action:none}.fullscreen-view.open{display:flex}.fullscreen-img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}.fullscreen-close{position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:28px;line-height:44px;padding:0;z-index:2;cursor:pointer}
@@ -194,8 +265,42 @@ ${x.estate_name?`<h2 class="estate-name">${esc(x.estate_name)}</h2>`:""}
 
   ${x.land_area?`<div class="spec"><b>${esc(x.land_area)}</b><span>Land Area</span></div>`:""}</div>
  ${x.description?`<h3>Maklumat Hartanah</h3><div class="desc">${esc(x.description)}</div>`:""}
- ${x.whatsapp&&x.status!=="Sold"?`<a class="wa" target="_blank" rel="noopener" onclick="trackEvent('whatsapp_click','${esc(x.id)}')" href="https://wa.me/${"6"+String(x.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent("Hi, saya berminat dengan property :\n\n" +(x.estate_name ? x.estate_name + " - " : "") +x.title +(x.location ? " - " + x.location : "") +"\n\n" +"Link: " + location.href)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;vertical-align:middle;margin-right:7px"><path d="M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 20l1.3-4.9A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 9.5c.5 2 2 3.5 4 4"/></svg>WhatsApp</a>`:""}
-<button class="share" type="button" onclick="shareListing('${esc(x.title)}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;vertical-align:middle;margin-right:7px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/></svg>Share Property</button>
+ <div class="action-buttons">
+
+  ${x.whatsapp&&x.status!=="Sold"?`
+  <a class="wa"
+     target="_blank"
+     rel="noopener"
+     onclick="trackEvent('whatsapp_click','${esc(x.id)}')"
+     href="https://wa.me/${"6"+String(x.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent("Hi, saya berminat dengan property :\n\n" +(x.estate_name ? x.estate_name + " - " : "") +x.title +(x.location ? " - " + x.location : "") +"\n\n"+"Link: "+location.href)}">
+
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 20l1.3-4.9A8.4 8.4 0 1 1 21 11.5Z"/>
+      <path d="M8.5 9.5c.5 2 2 3.5 4 4"/>
+    </svg>
+
+    WhatsApp
+  </a>
+  `:""}
+
+  <button class="share" type="button"
+          onclick="shareListing('${esc(x.title)}')">
+
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/>
+    </svg>
+
+    Share Property
+  </button>
+
+</div>
 </div>`;
  const main=$("mainimg");if(main){main.onclick=()=>openFullscreen(currentGalleryIndex);main.ontouchstart=e=>{swipeStartX=e.changedTouches[0].clientX};main.ontouchend=e=>handleSwipe(e.changedTouches[0].clientX)}
 }
