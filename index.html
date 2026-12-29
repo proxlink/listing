@@ -1878,6 +1878,12 @@ let currentPage=1;
 const itemsPerPage=15;
 let currentGallery=[],currentGalleryIndex=0;
 let swipeStartX=0;
+
+// SIMPAN KEDUDUKAN SCROLL ASAL
+let modalSavedScrollY = 0;
+let modalScrollLocked = false;
+let modalBodyStyle = null;
+
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function money(v){return v==null||v===""?"Harga atas permintaan":"RM "+Number(v).toLocaleString("en-MY")}
@@ -2179,12 +2185,37 @@ window.openModal=(id,fromUrl=false)=>{
  ${x.whatsapp&&x.status!=="Sold"?`<a class="wa" target="_blank" rel="noopener" onclick="trackEvent(\'whatsapp_click\',\'${esc(x.id)}\')" href="https://wa.me/${"6"+String(x.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent(
   "Hi, saya berminat dengan property :\n\n" +(x.estate_name ? x.estate_name + " - " : "") +x.title +(x.location ? " - " + x.location : "") +"\n\n" +location.origin + location.pathname + "#property-" + encodeURIComponent(x.id))}">💬 WhatsApp Agent</a>`:""}
  <a class="share" href="#" onclick="shareListing(event,'${esc(x.title)}')">↗ Share Property</a></div>`;
- $("modal").classList.add("open");
-  document.body.style.overflow="hidden";
-  document.documentElement.style.overflow="hidden";
-  $("modal").scrollTop=0;
-  requestAnimationFrame(()=>{$("modal").scrollTop=0});
-  setTimeout(()=>{$("modal").scrollTop=0},80);
+ // SIMPAN KEDUDUKAN SCROLL SEBELUM BUKA MODAL
+if (!modalScrollLocked) {
+
+  modalSavedScrollY = window.scrollY;
+
+  modalBodyStyle = {
+    position: document.body.style.position,
+    top: document.body.style.top,
+    left: document.body.style.left,
+    right: document.body.style.right,
+    width: document.body.style.width,
+    overflow: document.body.style.overflow
+  };
+
+  modalScrollLocked = true;
+
+  // KUNCI HALAMAN PADA KEDUDUKAN ASAL
+  document.body.style.position = "fixed";
+  document.body.style.top = `-${modalSavedScrollY}px`;
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+}
+
+document.documentElement.style.overflow = "hidden";
+
+// BUKA MODAL
+$("modal").classList.add("open");
+
+// RESET SCROLL DALAM MODAL SAHAJA
+$("modal").scrollTop = 0;
  const main=$("mainimg");
  if(main){
    main.onclick=()=>openFullscreen(currentGalleryIndex);
@@ -2231,11 +2262,55 @@ $("fullscreenView").addEventListener("touchend",e=>{
 });
 $("fullscreenView").addEventListener("click",e=>{if(e.target===$("fullscreenView"))closeFullscreen(e)});
 window.shareListing=async(e,title)=>{e.preventDefault();try{const id=window.currentPropertyId;if(!id)return;trackEvent("share_property",id);const url=new URL(location.href);url.search="";url.hash="property-"+id;if(navigator.share)await navigator.share({title,text:"Property: "+title,url:url.toString()});else{await navigator.clipboard.writeText(url.toString());alert("Link property disalin.")}}catch(_){}};
-window.closeModal=()=>{$("fullscreenView").classList.remove("open");$("modal").classList.remove("open");document.body.style.overflow="";document.documentElement.style.overflow="";window.currentPropertyId=null;history.replaceState({}, "", location.pathname+location.search);};
+window.closeModal=()=>{
+
+  $("fullscreenView").classList.remove("open");
+  $("modal").classList.remove("open");
+
+  // PULIHKAN STYLE BODY ASAL
+  if (modalScrollLocked && modalBodyStyle) {
+
+    document.body.style.position = modalBodyStyle.position;
+    document.body.style.top = modalBodyStyle.top;
+    document.body.style.left = modalBodyStyle.left;
+    document.body.style.right = modalBodyStyle.right;
+    document.body.style.width = modalBodyStyle.width;
+    document.body.style.overflow = modalBodyStyle.overflow;
+
+    document.documentElement.style.overflow = "";
+
+    // PULIHKAN KEDUDUKAN SCROLL ASAL
+    window.scrollTo(0, modalSavedScrollY);
+
+    modalScrollLocked = false;
+    modalBodyStyle = null;
+  }
+
+  window.currentPropertyId = null;
+
+  history.replaceState(
+    {},
+    "",
+    location.pathname + location.search
+  );
+};
 window.addEventListener("popstate",()=>{
-  const hash=decodeURIComponent(location.hash.replace(/^#property-/,""));
-  if(hash && listings.some(v=>String(v.id)===hash)){openModal(hash,true);return;}
-  if($("modal").classList.contains("open")){$("fullscreenView").classList.remove("open");$("modal").classList.remove("open");document.body.style.overflow="";window.currentPropertyId=null;}
+
+  const hash = decodeURIComponent(
+    location.hash.replace(/^#property-/,"")
+  );
+
+  // JIKA URL ADA PROPERTY ID, BUKA LISTING
+  if(hash && listings.some(v=>String(v.id)===hash)){
+    openModal(hash,true);
+    return;
+  }
+
+  // JIKA URL TIADA HASH, TUTUP MODAL
+  if($("modal").classList.contains("open")){
+    closeModal();
+  }
+
 });
 $("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("fullscreenView").classList.contains("open"))closeFullscreen();else closeModal()}});
