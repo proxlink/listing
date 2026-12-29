@@ -15,7 +15,7 @@
 :root{--ink:#151515;--soft:#f7f6f2;--line:#e8e6df;--gold:#b28a43;--muted:#777}
 body{margin:0;font-family:'Inter',sans-serif;background:var(--soft);color:var(--ink)}
 button{font:inherit}
-.property-page{max-width:900px;margin:25px auto 45px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.045)}.back-home{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;background:#DC143C;color:#fff;text-decoration:none;font-weight:800;border:1px solid #DC143C;border-radius:12px;margin-top:9px;}.back-home:hover{background:#B01030}
+.property-page{max-width:900px;margin:25px auto 45px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.045)}
 .gallery{background:#111}.mainimg{width:100%;height:500px;object-fit:contain;display:block;cursor:zoom-in;touch-action:pan-y}
 .thumbs{display:flex;gap:8px;overflow:auto;padding:10px}.thumb{width:78px;height:60px;object-fit:cover;border-radius:8px;opacity:.6;cursor:pointer;border:2px solid transparent}.thumb.selected{opacity:1;border-color:#fff}
 .detail{padding:23px}
@@ -110,8 +110,6 @@ button{font:inherit}
 }
 .wa{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;padding:15px;border-radius:12px;font-weight:900;margin-top:20px}
 .share{display:block;width:100%;text-align:center;border:1px solid #111;background:#111;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;margin-top:9px;cursor:pointer}
-.sell-rent{display:block;width:100%;text-align:center;background:#B28A43;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:900;margin-top:9px;
-}
 .sell-rent:hover{background:#967238;
 }
 .loading,.empty{max-width:900px;margin:60px auto;padding:30px;text-align:center;color:#777}.empty{color:#b91c1c}
@@ -198,7 +196,7 @@ ${x.estate_name?`<h2 class="estate-name">${esc(x.estate_name)}</h2>`:""}
  ${x.description?`<h3>Maklumat Hartanah</h3><div class="desc">${esc(x.description)}</div>`:""}
  ${x.whatsapp&&x.status!=="Sold"?`<a class="wa" target="_blank" rel="noopener" onclick="trackEvent('whatsapp_click','${esc(x.id)}')" href="https://wa.me/${"6"+String(x.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent("Hi, saya berminat dengan property :\n\n" +(x.estate_name ? x.estate_name + " - " : "") +x.title +(x.location ? " - " + x.location : "") +"\n\n" +"Link: " + location.href)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;vertical-align:middle;margin-right:7px"><path d="M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 20l1.3-4.9A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 9.5c.5 2 2 3.5 4 4"/></svg>WhatsApp</a>`:""}
 <button class="share" type="button" onclick="shareListing('${esc(x.title)}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;vertical-align:middle;margin-right:7px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/></svg>Share Property</button>
-<a class="sell-rent" href="https://carihouse.my/leadform" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;vertical-align:middle;margin-right:7px"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>Nak Jual / Sewakan Rumah?</a><a class="back-home" href="https://carihouse.my">← Laman Utama</a></div>`;
+</div>`;
  const main=$("mainimg");if(main){main.onclick=()=>openFullscreen(currentGalleryIndex);main.ontouchstart=e=>{swipeStartX=e.changedTouches[0].clientX};main.ontouchend=e=>handleSwipe(e.changedTouches[0].clientX)}
 }
 window.changeImgIndex=i=>{if(!currentGallery[i])return;currentGalleryIndex=i;const m=$("mainimg");if(m)m.src=currentGallery[i];document.querySelectorAll(".thumb").forEach((x,n)=>x.classList.toggle("selected",n===i));};
