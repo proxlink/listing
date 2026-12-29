@@ -1385,44 +1385,67 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 .loan-property-info {
   padding: 13px;
   background: #fff;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 5px;
+  align-items: center;
 }
 
 .loan-property-estate {
+  grid-column: 1;
+  grid-row: 1;
+
   color: #111;
   font-size: 15px;
   font-weight: 950;
   line-height: 1.2;
-  margin-bottom: 4px;
+  margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .loan-property-info h4 {
+  grid-column: 1;
+  grid-row: 2;
+
   font-size: 13px;
   font-weight: 800;
   color: #111;
-  margin: 0 0 8px;
+  margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .loan-property-price {
+  grid-column: 2;
+  grid-row: 1;
+
   display: inline-block;
-  color: #ffd400;
-  background: #111;
+  color: #111;
+  background: #FFD400;
   font-size: 18px;
   font-weight: 950;
   padding: 5px 9px;
   border-radius: 6px;
-  margin-bottom: 7px;
+  margin: 0;
+  white-space: nowrap;
+  text-align: right;
 }
 
 .loan-property-installment {
+  grid-column: 2;
+  grid-row: 2;
+
   color: #111;
   font-size: 12px;
   font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* MOBILE */
@@ -2832,8 +2855,8 @@ let recommendationPage = Math.max(
             </div>
 
             <div class="loan-property-installment">
-              Anggaran RM ${x.monthlyPayment.toLocaleString("en-MY")} / bulan
-            </div>
+  RM ${x.monthlyPayment.toLocaleString("en-MY")} / bulan
+</div>
 
           </div>
 
