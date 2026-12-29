@@ -2048,9 +2048,12 @@ async function load(){
 
   }else{
 
-    sessionStorage.removeItem(LISTING_STATE_KEY);
+  sessionStorage.removeItem(LISTING_STATE_KEY);
 
-  }
+  // Reset page cadangan hanya apabila bukan browser Back
+  sessionStorage.removeItem("carihouseLoanRecommendationPage");
+
+}
 
   const {data,error} = await sb
     .from("properties")
@@ -2605,7 +2608,12 @@ const recommendations = listings
   const pagination = $("loanPropertyPagination");
 
   const itemsPerPage = 6;
-  let recommendationPage = 1;
+
+// Pulihkan page cadangan hartanah jika kembali dari halaman detail
+let recommendationPage = Math.max(
+  1,
+  Number(sessionStorage.getItem("carihouseLoanRecommendationPage")) || 1
+);
 
   $("loanRecommendationInfo").textContent =
     recommendations.length
@@ -2614,13 +2622,24 @@ const recommendations = listings
 
   function renderLoanRecommendations(page) {
 
-    recommendationPage = page;
+  const totalPages = Math.ceil(
+    recommendations.length / itemsPerPage
+  );
 
-    const totalPages = Math.ceil(
-      recommendations.length / itemsPerPage
-    );
+  recommendationPage = Math.min(
+    Math.max(1, page),
+    Math.max(1, totalPages)
+  );
 
-    const startIndex = (page - 1) * itemsPerPage;
+  page = recommendationPage;
+
+  // Simpan page semasa untuk kegunaan browser Back
+  sessionStorage.setItem(
+    "carihouseLoanRecommendationPage",
+    String(recommendationPage)
+  );
+
+  const startIndex = (page - 1) * itemsPerPage;
 
     const pageRecommendations = recommendations.slice(
       startIndex,
