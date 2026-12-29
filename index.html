@@ -940,7 +940,19 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   align-items:center;
   flex-wrap:wrap;
   gap:8px;
-  margin:30px 0;
+  margin:15px 0;
+}
+
+/* KECILKAN JARAK BAWAH PAGINATION CADANGAN */
+.loan-recommendations .pagination:not(:empty){
+  margin-bottom:0px;
+}
+
+/* KECILKAN GAP JIKA TIADA PAGINATION CADANGAN HARTANAH */
+.loan-recommendations .pagination:empty{
+  margin:0;
+  padding:0;
+  height:0;
 }
 
 .pagination button{
