@@ -1597,44 +1597,34 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   background:#d1d1d1 !important;
 }
 
-/* CariHouse - Original Smooth Price Shape */
-.premium-price-area{
-  position:relative;
-  isolation:isolate;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  width:max-content;
-  max-width:calc(100% - 18px);
-  box-sizing:border-box;
-  padding:9px 35px 9px 15px;
-  margin-right:10px;
-  background:transparent !important;
-  border-radius:0;
-}
+/* CariHouse - Uniform Price Box */
 
-/* Bentuk SVG asal: kiri bulat, kanan serong */
-.premium-price-area::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 350' preserveAspectRatio='none'%3E%3Cpath fill='%23FFD400' d='M90 0 H900 C970 0 1000 35 990 95 L950 260 C940 315 910 350 850 350 H90 C35 350 0 315 0 260 V90 C0 35 35 0 90 0 Z'/%3E%3C/svg%3E");
-  background-size:100% 100%;
-  background-repeat:no-repeat;
+.premium-price-area {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
+  max-width: calc(100% - 18px);
+  box-sizing: border-box;
+  padding: 9px 15px;
+  margin-right: 10px;
+  background: #FFD400 !important;
+  border-radius: 12px;
 }
 
 /* Teks kekal lurus */
-.premium-price-area > *{
-  position:relative;
-  z-index:1;
+.premium-price-area > * {
+  position: relative;
+  z-index: 1;
 }
 
 .premium-price,
 .premium-monthly,
 .premium-monthly strong,
-.rent-period{
-  color:#111 !important;
+.rent-period {
+  color: #111 !important;
 }
   
 </style>
