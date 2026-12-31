@@ -1250,8 +1250,8 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   height: 50px;
   border: 0;
   border-radius: 10px;
-  background: #111;
-  color: #FFD400;
+  background: #FFD400;
+  color: #111;
   font-size: 14px;
   font-weight: 900;
   cursor: pointer;
@@ -1259,7 +1259,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 }
 
 .loan-calculate-btn:hover {
-  background: #292929;
+  background: #E6BF00;
 }
 
 .loan-error {
@@ -1290,7 +1290,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 }
 
 .loan-result-box {
-  background: #111;
+  background: #FFF1B8;
   border-radius: 12px;
   padding: 20px;
   text-align: center;
@@ -1298,14 +1298,14 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
 
 .loan-result-box span {
   display: block;
-  color: #ddd;
+  color: #111;
   font-size: 12px;
   margin-bottom: 9px;
 }
 
 .loan-result-box strong {
   display: block;
-  color: #FFD400;
+  color: #111;
   font-size: 24px;
   font-weight: 900;
 }
@@ -1610,7 +1610,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:28px}
   box-sizing: border-box;
   padding: 9px 15px;
   margin-right: 10px;
-  background: #FFD400 !important;
+  background: transparent !important;
   border-radius: 12px;
 }
 
@@ -2428,7 +2428,7 @@ const typeClass={
       ${estate?`<div class="estate-name">${esc(estate)}</div>`:`<div class="estate-name estate-name-empty" aria-hidden="true">&nbsp;</div>`}
       <div class="property-title">${esc(x.title||"Property")}</div>
       
-${x.location?`<div class="premium-location"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#FFD400" d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 7.5 12.5 7.5 12.5s7.5-7.25 7.5-12.5C19.5 5.36 16.14 2 12 2Z"/><circle cx="12" cy="9.5" r="2.5" fill="#fff"/></svg><span>${esc(x.location)}</span></div>`:""}
+${x.location?`<div class="premium-location"><span>${esc(x.location)}</span></div>`:""}
 
      </div>
      <div class="listing-type-tag ${typeClass}"><span>${typeLabel}</span></div>
